@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { PhotoCalendarStudio } from '../components/studio/PhotoCalendarStudio';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Daypress Photo-Calendar Studio',
+  url: 'https://daypress.app/photo-calendar/',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description:
+    'Private browser-based 12-month photo calendar creator with 6 editorial themes, live DPI checking, birthdays, and 300-DPI PDF export for Letter, A4, A3, Legal, and Poster formats.',
+};
+---
+
+<BaseLayout
+  title="Free Photo Calendar Maker — Create 12-Month 300-DPI Photo PDFs | Daypress"
+  description="Design a personalized 12-month photo wall calendar or annual photo poster directly in your browser. Upload photos privately with zero server uploads and export 300-DPI Letter, A4, or A3 PDFs."
+  canonicalPath="/photo-calendar/"
+  headerVariant="darkroom"
+  disableAds={true}
+  structuredData={structuredData}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+    <Breadcrumbs
+      dark
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Templates', href: '/templates' },
+        { label: 'Photo Calendar' },
+      ]}
+    />
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#D9775F]">
+          Darkroom Print Studio · 100% Browser-Local · Zero Uploads
+        </p>
+        <h1 class="font-serif text-[36px] sm:text-[46px] leading-none text-[#FAF8F4] mt-1">
+          Photo-Calendar <span class="italic text-[#E5DAC9]">Studio</span>
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="/studio"
+          class="px-4 py-2 rounded-full border border-[#3A3732] hover:border-[#FAF8F4] text-xs font-medium text-[#FAF8F4] transition-colors"
+        >
+          Need Freeform Drag &amp; Crop? Open Design Studio →
+        </a>
+      </div>
+    </div>
+
+    <PhotoCalendarStudio client:load />
+
+    <!-- SEO & International Printing Guide on Darkroom Surface -->
+    <section class="mt-12 pt-8 border-t border-[#262420] grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#A6A095]">
+      <div class="space-y-1.5">
+        <h2 class="font-serif text-2xl text-[#FAF8F4]">Private Browser Processing</h2>
+        <p class="leading-relaxed">
+          Your personal family and travel photographs never leave your computer or phone. Cropping,
+          film color grading, and 300-DPI PDF generation happen locally inside your browser.
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="font-serif text-2xl text-[#FAF8F4]">US, UK, Canada, Australia &amp; India Sizes</h2>
+        <p class="leading-relaxed">
+          Export exact print-shop dimensions in US Letter, Legal, ISO A4, ISO A3, 11×17 Ledger, or
+          18×24 Wall Poster with optional trim guides and country-specific public holidays.
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="font-serif text-2xl text-[#FAF8F4]">Explore More Photo Layouts</h2>
+        <p class="leading-relaxed">
+          Want multi-photo collages, circular frames, or custom fonts? Browse our{' '}
+          <a href="/templates" class="text-[#D9775F] underline">22 Editable Templates</a> or launch
+          the <a href="/studio" class="text-[#D9775F] underline">Calendar Design Studio</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

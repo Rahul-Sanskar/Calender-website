@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/common/AdSlot.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../../components/seo/RelatedToolsGrid.astro';
+import { InteractiveMonthlyCalendar } from '../../components/calendar/InteractiveMonthlyCalendar';
+import { HolidaysDirectory } from '../../components/tools/HolidaysDirectory';
+import { COUNTRY_MARKETS, getCountryMarketBySlug } from '../../lib/seo/countryMarkets';
+
+export function getStaticPaths() {
+  return COUNTRY_MARKETS.map((c) => ({
+    params: { country: c.slug },
+  }));
+}
+
+const countryParam = Astro.params.country ?? 'us';
+const market = getCountryMarketBySlug(countryParam) ?? COUNTRY_MARKETS[0];
+const siblingMarkets = COUNTRY_MARKETS.filter((c) => c.slug !== market.slug);
+---
+
+<BaseLayout
+  title={`${market.name} Holiday Calendar 2026 & 2027 — Free Printable ${market.defaultPaper.toUpperCase()} PDF | Daypress`}
+  description={`Free printable ${market.name} holiday calendar for 2026 and 2027. ${market.summary} Formatted for ${market.paperLabel} with ${market.weekStartsOn}-start weeks and 10-year date schedules.`}
+  canonicalPath={`/holiday-calendar/${market.slug}/`}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Holiday Calendar', href: '/holiday-calendar/' },
+        { label: `${market.name} (${market.code})` },
+      ]}
+    />
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 no-print">
+      <div class="max-w-3xl space-y-2.5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+          {market.paperLabel} · {market.weekStartsOn.toUpperCase()}-START WEEKS
+        </p>
+        <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+          {market.name} <span class="italic">Holiday</span> Calendar.
+        </h1>
+        <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+          {market.summary}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a
+          href={`/builder?year=2027&paper=${market.defaultPaper}&week=${market.weekStartsOn}`}
+          class="px-5 py-2.5 rounded-full bg-[#C83E2B] hover:bg-[#A62F1F] text-[#FAF8F4] text-xs font-semibold transition-colors"
+        >
+          Customize {market.demonym} PDF →
+        </a>
+      </div>
+    </div>
+
+    <!-- Working Country-Configured Monthly Calendar -->
+    <section class="mb-12">
+      <InteractiveMonthlyCalendar
+        client:load
+        initialYear={2027}
+        initialMonth={1}
+        locale={market.code === 'ES' ? 'es' : 'en'}
+        initialWeekStart={market.weekStartsOn}
+        initialHolidayCountry={market.code}
+      />
+    </section>
+
+    <div class="mb-12">
+      <AdSlot slotName={`holiday-${market.slug}-mid`} size="leaderboard" />
+    </div>
+
+    <!-- Complete Interactive Country Holiday Schedule & 10-Year Expander -->
+    <section class="space-y-4">
+      <div class="no-print">
+        <h2 class="font-serif text-3xl text-[#141413]">
+          {market.name} Public Holidays &amp; 10-Year Dates
+        </h2>
+        <p class="text-sm text-[#57534E] mt-1">
+          Click any holiday below to inspect exact weekday dates across the next decade.
+        </p>
+      </div>
+      <HolidaysDirectory client:visible initialCountry={market.code} initialYear={2027} />
+    </section>
+
+    <!-- Local Market Printing & Fiscal Notes -->
+    <section class="no-print mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#57534E]">
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Printing Guide for {market.name}</h2>
+        <p class="leading-relaxed">{market.printingNote}</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">{market.demonym} Fiscal &amp; Planning Cycle</h2>
+        <p class="leading-relaxed">
+          Standard financial year: <strong>{market.fiscalWindow}</strong>. Generate a quarterly
+          accounting calendar in our{' '}
+          <a href="/fiscal-calendar/" class="text-[#C83E2B] underline">Fiscal Calendar tool</a> or
+          export a 12-sheet{' '}
+          <a href="/excel-calendar" class="text-[#C83E2B] underline">Excel workbook</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Other Countries Navigation -->
+    <section class="no-print mt-10 pt-8 border-t border-[#E4DFD5]">
+      <h2 class="font-serif text-2xl text-[#141413] mb-4">Other International Holiday Calendars</h2>
+      <div class="flex flex-wrap gap-2">
+        {
+          siblingMarkets.map((c) => (
+            <a
+              href={`/holiday-calendar/${c.slug}/`}
+              class="px-4 py-2 rounded-full bg-white border border-[#E4DFD5] hover:border-[#C83E2B] text-xs font-medium text-[#141413] transition-colors"
+            >
+              {c.name} ({c.code})
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/printable-calendar/',
+          eyebrow: 'PDF Builder',
+          title: 'Printable Yearly Calendars',
+          description: `Export one-page or 12-page ${market.defaultPaper.toUpperCase()} PDFs for 2026–2028.`,
+        },
+        {
+          href: '/fiscal-calendar/',
+          eyebrow: 'Quarters Q1–Q4',
+          title: 'Fiscal Year Calendar',
+          description: `View ${market.fiscalWindow} working-day totals and PDF sheets.`,
+        },
+        {
+          href: '/studio',
+          eyebrow: 'Design Studio',
+          title: 'Photo & Graphic Studio',
+          description: `Design custom ${market.defaultPaper.toUpperCase()} photo calendars with ${market.demonym} holidays.`,
+        },
+        {
+          href: '/weekly-planner/',
+          eyebrow: 'Weekly View',
+          title: 'Printable Weekly Planner',
+          description: '7-day priority sheets with automatic holiday indicators.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

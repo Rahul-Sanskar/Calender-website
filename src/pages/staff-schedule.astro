@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import { StaffSchedulerTool } from '../components/tools/StaffSchedulerTool';
+---
+
+<BaseLayout
+  title="Free Staff Shift Schedule Maker — Weekly Roster & Hour Totals | Daypress"
+  description="Create a clean printable weekly staff schedule in minutes. Enter flexible shifts like 9am-5pm or 8:30-16:30 with automatic daily and weekly hour totals, overtime alerts, and CSV export."
+  canonicalPath="/staff-schedule"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <div class="max-w-3xl space-y-3 mb-8 no-print">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Team Planning Utility
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Staff shift <span class="italic">schedule</span> maker.
+      </h1>
+      <p class="text-base text-[#57534E] leading-relaxed">
+        Type shifts naturally (<code>9am-5pm</code>, <code>8:30-16:30</code>, <code>OFF</code>).
+        Daily staffing coverage, weekly employee totals, and overtime flags calculate automatically.
+      </p>
+    </div>
+
+    <StaffSchedulerTool client:load />
+
+    <div class="mt-12">
+      <AdSlot slotName="staff-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>

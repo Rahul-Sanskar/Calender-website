@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import { isAdSenseConfigured, resolveAdSlotId } from '../lib/config/siteConfig';
+import { CinematicHomepageStage } from '../components/home/CinematicHomepageStage';
+import { HomepageScrollChoreography } from '../components/home/HomepageScrollChoreography';
+import {
+  AdditionalToolsSection,
+  FaqSection,
+  HOMEPAGE_FAQS,
+  LiveFeatureShowcase,
+  PaperSizesShowcase,
+  PhotoStudioShowcase,
+  ScrollSpecRibbon,
+  TemplateGallerySection,
+} from '../components/home/HomepageShowcases';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Daypress Printable Calendar Platform',
+    url: 'https://daypress.app',
+    applicationCategory: 'ProductivityApplication',
+    operatingSystem: 'Any',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description:
+      'Free printable calendar generator, vector PDF builder, Excel workbook exporter, and private browser-based photo-calendar design studio.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOMEPAGE_FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a,
+      },
+    })),
+  },
+];
+const showHomeAdBand = isAdSenseConfigured() && Boolean(resolveAdSlotId('leaderboard'));
+---
+
+<BaseLayout
+  title="Daypress — Free Printable Calendars, Vector PDF Builder & Photo-Calendar Studio"
+  description="Create crisp printable monthly, yearly, Excel, and custom 300-DPI photo calendars free in your browser. Supports Letter, A4, Legal, 11x17, and Poster sizes."
+  canonicalPath="/"
+  headerVariant="cinematic"
+  structuredData={structuredData}
+>
+  <!-- Global Below-Hero GSAP ScrollTrigger Choreography + Scroll Progress Ribbon -->
+  <HomepageScrollChoreography client:idle />
+
+  <!-- Scenes 1–5: Immersive Three.js / R3F + GSAP ScrollTrigger + Lenis 3D Sequence -->
+  <CinematicHomepageStage client:load />
+
+  <!-- Scroll-Driven Editorial Print Spec Ribbon -->
+  <ScrollSpecRibbon />
+
+  <!-- Seamless Handoff Target: Live Interactive Calendar Customization Workspace -->
+  <div id="studio-workspace">
+    <LiveFeatureShowcase client:visible />
+  </div>
+
+  <!-- Photo-Calendar Creation Studio Deep Dive -->
+  <PhotoStudioShowcase client:visible />
+
+  <!-- Zero-CLS Reserved Ad Placement (rendered only when AdSense env vars are configured) -->
+  {
+    showHomeAdBand && (
+      <div class="bg-[#FAF8F4] py-4 px-4 border-t border-[#E4DFD5]/60">
+        <AdSlot slotName="home-mid-leaderboard" size="leaderboard" />
+      </div>
+    )
+  }
+
+  <!-- Interactive Calendar Template Gallery -->
+  <TemplateGallerySection client:visible />
+
+  <!-- Printable Calendar Formats & Paper-Size Showcase -->
+  <PaperSizesShowcase client:visible />
+
+  <!-- Additional Free Planning Tools -->
+  <AdditionalToolsSection />
+
+  <!-- FAQ Section -->
+  <FaqSection client:visible />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import { HolidaysDirectory } from '../components/tools/HolidaysDirectory';
+---
+
+<BaseLayout
+  title="Global Public Holidays & Live Countdowns (2025–2028) | Daypress"
+  description="Browse public holidays and observances for the US, UK, Canada, Australia, India, Spain, Germany, and France with live day countdowns and 10-year date schedules."
+  canonicalPath="/holiday-calendar/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <div class="max-w-3xl space-y-3 mb-10 no-print">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Global Holiday Reference
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Public holidays & <span class="italic">10-year</span> schedules.
+      </h1>
+      <p class="text-base text-[#57534E] leading-relaxed">
+        Algorithmic holiday lookup across eight countries with weekday alignment, live countdowns,
+        and instant printable calendars.
+      </p>
+    </div>
+
+    <HolidaysDirectory client:load />
+
+    <div class="mt-12">
+      <AdSlot slotName="holidays-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>

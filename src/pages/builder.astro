@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import { CustomCalendarBuilder } from '../components/builder/CustomCalendarBuilder';
+---
+
+<BaseLayout
+  title="Make a Custom Printable Calendar PDF — Free Online Builder | Daypress"
+  description="Design your own custom 2025, 2026, or 2027 printable calendar PDF. Pick paper size (Letter, A4, Legal, 11x17, Poster), orientation, months per page, notes, and holidays."
+  canonicalPath="/builder"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="max-w-3xl space-y-2.5 mb-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Custom Vector PDF Studio
+      </p>
+      <h1 class="font-serif text-[40px] sm:text-[52px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Build your exact printable <span class="italic">calendar</span>.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Select your year, layout system, paper format, grid weight, and national holidays. Download
+        a crisp, print-ready vector PDF in seconds — zero server wait, zero watermarks.
+      </p>
+    </div>
+
+    <CustomCalendarBuilder client:load />
+
+    <div class="mt-12">
+      <AdSlot slotName="builder-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>

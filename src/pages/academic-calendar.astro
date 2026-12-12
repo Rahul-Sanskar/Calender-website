@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../components/seo/RelatedToolsGrid.astro';
+import { CustomCalendarBuilder } from '../components/builder/CustomCalendarBuilder';
+---
+
+<BaseLayout
+  title="Free Printable Academic Calendar 2026–2027 & 2027–2028 | Daypress"
+  description="Generate printable academic year calendars starting in August or September (or January/February for Australia). Includes Monday start, notes sidebar, ISO weeks, and Letter or A4 PDFs."
+  canonicalPath="/academic-calendar/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Printable Calendar', href: '/printable-calendar/' },
+        { label: 'Academic Calendar' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-2.5 mb-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2F5241]">
+        School &amp; University Ready · Aug–Jul · Sep–Jun · Jan–Dec
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Printable <span class="italic">Academic</span> Year Calendar.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Tailored for students, teachers, and university departments. Pre-configured to start in
+        August with Monday-first weeks, ISO week numbers, and a lined notes margin for assignment
+        deadlines and exam dates.
+      </p>
+    </div>
+
+    <CustomCalendarBuilder
+      client:load
+      initialOverrides={{
+        year: 2026,
+        startMonth: 8,
+        layout: 'monthly',
+        orientation: 'landscape',
+        weekStartsOn: 'monday',
+        includeNotes: true,
+        showWeekNumbers: true,
+        accent: 'forest',
+      }}
+    />
+
+    <div class="mt-10">
+      <AdSlot slotName="academic-calendar-mid" size="leaderboard" />
+    </div>
+
+    <section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#57534E]">
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">US &amp; Canada School Years</h2>
+        <p class="leading-relaxed">
+          Most North American schools and colleges run <strong>August–May</strong> or{' '}
+          <strong>September–June</strong>. Keep Starting Month on August or September with US
+          Letter paper for binders.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">UK, Europe &amp; India Terms</h2>
+        <p class="leading-relaxed">
+          Switch Paper Size to <strong>ISO A4</strong> with Monday-start weeks. Choose September
+          for UK/EU university terms or April / June for Indian academic sessions.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Australia &amp; Southern Hemisphere</h2>
+        <p class="leading-relaxed">
+          Set Starting Month to <strong>January</strong> or <strong>February</strong> with A4 paper
+          and select Australian holidays to cover Terms 1–4 cleanly.
+        </p>
+      </div>
+    </section>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/weekly-planner/',
+          eyebrow: 'Class Timetable',
+          title: 'Weekly Study Planner',
+          description: 'Plan lectures, labs, and weekly reading assignments across 7 columns.',
+        },
+        {
+          href: '/habit-tracker/',
+          eyebrow: 'Study Streaks',
+          title: 'Monthly Habit Tracker',
+          description: 'Track daily revision, reading goals, and project consistency.',
+        },
+        {
+          href: '/studio?template=campus-academic-year',
+          eyebrow: 'Design Studio',
+          title: 'Custom Campus Template',
+          description: 'Add your university name, custom headings, and exam markers.',
+        },
+        {
+          href: '/fiscal-calendar/',
+          eyebrow: 'Budgets & Grants',
+          title: 'Fiscal Year Calendar',
+          description: 'Quarterly planning for departments, schools, and accounting teams.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

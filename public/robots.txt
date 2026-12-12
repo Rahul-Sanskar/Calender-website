@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Prevent crawling query-string filter/shared-note permutations
+Disallow: /*?shared=
+Disallow: /*?applyPhoto=
+
+Sitemap: https://daypress.app/sitemap.xml

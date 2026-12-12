@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import { ExcelCalendarTool } from '../components/tools/ExcelCalendarTool';
+---
+
+<BaseLayout
+  title="Free Excel (.xlsx) Calendar Generator — 2025, 2026, 2027 | Daypress"
+  description="Generate and download free printable Microsoft Excel (.xlsx) calendar templates for 2025–2029. All 12 months in separate styled sheets for Letter, A4, Legal, and Ledger."
+  canonicalPath="/excel-calendar"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <div class="max-w-3xl space-y-3 mb-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2F5241]">
+        Spreadsheet Edition · 100% Client-Side .XLSX
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Printable <span class="italic">Excel</span> calendar workbooks.
+      </h1>
+      <p class="text-base text-[#57534E] leading-relaxed">
+        Configure your year, paper format, week start, and optional country holidays to generate a
+        modern multi-sheet <code>.xlsx</code> workbook ready for Excel or Google Sheets.
+      </p>
+    </div>
+
+    <ExcelCalendarTool client:load />
+
+    <div class="mt-12">
+      <AdSlot slotName="excel-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>

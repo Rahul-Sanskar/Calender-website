@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../components/seo/RelatedToolsGrid.astro';
+import { CustomCalendarBuilder } from '../components/builder/CustomCalendarBuilder';
+---
+
+<BaseLayout
+  title="Blank Printable Calendar — Free Clean Monthly & Yearly PDFs | Daypress"
+  description="Download clean blank printable calendars with spacious writing boxes and zero clutter. Choose Letter, A4, Legal, or A3, Sunday or Monday start, and print instantly."
+  canonicalPath="/blank-calendar/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Printable Calendar', href: '/printable-calendar/' },
+        { label: 'Blank Calendar' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-2.5 mb-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Zero Clutter · Spacious Writing Boxes
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        <span class="italic">Blank</span> Printable Calendar Generator.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Start with crisp, ink-saving empty grids — no pre-printed holidays, no logos, and plenty of
+        room for handwriting appointments, meal plans, classroom schedules, or shift notes.
+      </p>
+    </div>
+
+    <CustomCalendarBuilder
+      client:load
+      initialOverrides={{
+        year: 2027,
+        layout: 'monthly',
+        holidayCountry: 'NONE',
+        shadeWeekends: false,
+        accent: 'ink',
+        gridColor: 'gray',
+      }}
+    />
+
+    <div class="mt-10">
+      <AdSlot slotName="blank-calendar-mid" size="leaderboard" />
+    </div>
+
+    <section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#57534E]">
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Ink-Friendly Archival Print</h2>
+        <p class="leading-relaxed">
+          By defaulting to clean hairline rules, pure monochrome ink, and unshaded cells, these
+          blank calendars use minimal printer toner while keeping numerals crisp at any scale.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Flexible Notes & Week Start</h2>
+        <p class="leading-relaxed">
+          Toggle the <strong>Notes Sidebar</strong> in landscape mode for shopping lists or monthly
+          goals, or switch to <strong>Monday Start</strong> for international workweeks.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Need a Spreadsheet Instead?</h2>
+        <p class="leading-relaxed">
+          If you prefer typing schedules in Excel or Google Sheets, download a clean 12-tab
+          workbook from our <a href="/excel-calendar" class="text-[#C83E2B] underline">Excel Calendar Generator</a>.
+        </p>
+      </div>
+    </section>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/calendar',
+          eyebrow: 'Interactive',
+          title: 'Monthly Note Planner',
+          description: 'Type notes directly into day boxes before printing.',
+        },
+        {
+          href: '/weekly-planner/',
+          eyebrow: '7-Day View',
+          title: 'Printable Weekly Planner',
+          description: 'Blank lined daily columns for detailed weekly scheduling.',
+        },
+        {
+          href: '/habit-tracker/',
+          eyebrow: '31-Day Grid',
+          title: 'Blank Habit Tracker',
+          description: 'Check-box habit grid with a pen-and-paper blank export toggle.',
+        },
+        {
+          href: '/templates',
+          eyebrow: '22 Designs',
+          title: 'Minimalist Templates',
+          description: 'Browse Swiss minimal and desk calendar designs in the gallery.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

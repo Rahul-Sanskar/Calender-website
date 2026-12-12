@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdSlot from '../../../components/common/AdSlot.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../../../components/seo/RelatedToolsGrid.astro';
+import { InteractiveMonthlyCalendar } from '../../../components/calendar/InteractiveMonthlyCalendar';
+import {
+  addMonths,
+  buildMonthMatrix,
+  getDaysInMonth,
+  getMonthName,
+  getMonthSlug,
+  MONTH_NAMES,
+  MONTH_SLUGS,
+  parseMonthSlug,
+} from '../../../lib/calendar/dateEngine';
+import { getHolidaysForYear } from '../../../lib/calendar/holidays';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { year: string; month: string } }> = [];
+  for (let year = 2025; year <= 2028; year++) {
+    for (let m = 1; m <= 12; m++) {
+      // Primary canonical descriptive slug route: /calendar/2027/january/
+      paths.push({ params: { year: String(year), month: MONTH_SLUGS.en[m - 1] } });
+      // Backward-compatible numeric alias (marked noindex + canonical -> slug): /calendar/2027/1/
+      paths.push({ params: { year: String(year), month: String(m) } });
+    }
+  }
+  return paths;
+}
+
+const year = Number(Astro.params.year);
+const rawMonthParam = Astro.params.month ?? 'january';
+const isNumericAlias = /^\d+$/.test(rawMonthParam);
+const month = parseMonthSlug(rawMonthParam) ?? 1;
+const monthName = getMonthName(month, 'en');
+const monthSlug = getMonthSlug(month, 'en');
+
+// Accurate month-level facts computed cleanly at build time
+const totalDays = getDaysInMonth(year, month);
+const matrix = buildMonthMatrix(year, month, 'monday', 'en');
+const inMonthCells = matrix.weeks.flatMap((w) => w.days).filter((d) => d.inCurrentMonth);
+const weekendDays = inMonthCells.filter((d) => d.isWeekend).length;
+const weekdayCount = totalDays - weekendDays;
+const firstWeek = matrix.weeks[0].isoWeek;
+const lastWeek = matrix.weeks[matrix.weeks.length - 1].isoWeek;
+const firstDayWeekday = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  timeZone: 'UTC',
+}).format(new Date(Date.UTC(year, month - 1, 1)));
+
+const prev = addMonths(year, month, -1);
+const next = addMonths(year, month, 1);
+
+const usMonthHolidays = getHolidaysForYear(year, 'US').filter((h) => h.month === month);
+const ukMonthHolidays = getHolidaysForYear(year, 'UK').filter((h) => h.month === month);
+const caMonthHolidays = getHolidaysForYear(year, 'CA').filter((h) => h.month === month);
+const auMonthHolidays = getHolidaysForYear(year, 'AU').filter((h) => h.month === month);
+const inMonthHolidays = getHolidaysForYear(year, 'IN').filter((h) => h.month === month);
+---
+
+<BaseLayout
+  title={`${monthName} ${year} Calendar — Free Printable PDF & Notes | Daypress`}
+  description={`Free printable ${monthName} ${year} calendar (${totalDays} days, ${weekdayCount} weekdays, starts on ${firstDayWeekday}). Click any day to type notes, toggle US/UK/CA/AU/IN holidays, export PDF or .ics, and print.`}
+  canonicalPath={`/calendar/${year}/${monthSlug}/`}
+  noindex={isNumericAlias}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: `${year} Calendar`, href: `/calendar/${year}/` },
+        { label: `${monthName} ${year}` },
+      ]}
+    />
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+          {totalDays} Days · {weekdayCount} Weekdays · ISO Weeks {firstWeek}–{lastWeek}
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-[#141413] mt-0.5">
+          Printable {monthName} {year} Calendar
+        </h2>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        {prev.year >= 2025 && (
+          <a
+            href={`/calendar/${prev.year}/${getMonthSlug(prev.month, 'en')}/`}
+            class="px-3.5 py-2 rounded-full border border-[#DFD9CE] bg-white hover:border-[#141413] text-[#141413] font-medium"
+          >
+            ← {getMonthName(prev.month, 'en')} {prev.year}
+          </a>
+        )}
+        {next.year <= 2028 && (
+          <a
+            href={`/calendar/${next.year}/${getMonthSlug(next.month, 'en')}/`}
+            class="px-3.5 py-2 rounded-full border border-[#DFD9CE] bg-white hover:border-[#141413] text-[#141413] font-medium"
+          >
+            {getMonthName(next.month, 'en')} {next.year} →
+          </a>
+        )}
+      </div>
+    </div>
+
+    <InteractiveMonthlyCalendar
+      client:load
+      initialYear={year}
+      initialMonth={month}
+      locale="en"
+    />
+
+    <div class="mt-10">
+      <AdSlot slotName="month-detail-leaderboard" size="leaderboard" />
+    </div>
+
+    <!-- Accurate Month Overview & International Holidays Snapshot -->
+    <section class="no-print mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-3">
+        <h2 class="font-serif text-2xl text-[#141413]">{monthName} {year} at a Glance</h2>
+        <p class="text-sm text-[#57534E] leading-relaxed">
+          {monthName} {year} starts on a <strong>{firstDayWeekday}</strong> and contains{' '}
+          <strong>{totalDays} calendar days</strong> — made up of{' '}
+          <strong>{weekdayCount} weekdays (Monday–Friday)</strong> and{' '}
+          <strong>{weekendDays} weekend days</strong> across ISO weeks {firstWeek} through {lastWeek}.
+        </p>
+        <p class="text-sm text-[#57534E] leading-relaxed">
+          Click any date box above to type reminders (saved locally in your browser), switch
+          between Sunday and Monday start, or click <strong>Download PDF</strong> for crisp
+          Letter/A4 printing.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="font-serif text-2xl text-[#141413]">
+            Notable {monthName} {year} Holidays Worldwide
+          </h2>
+          <a href="/holiday-calendar/" class="font-mono text-[10.5px] text-[#C83E2B] hover:underline">
+            All Countries →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          {[
+            { market: 'United States', slug: 'us', items: usMonthHolidays },
+            { market: 'United Kingdom', slug: 'uk', items: ukMonthHolidays },
+            { market: 'Canada', slug: 'ca', items: caMonthHolidays },
+            { market: 'Australia', slug: 'au', items: auMonthHolidays },
+            { market: 'India', slug: 'in', items: inMonthHolidays },
+          ].map((group) => (
+            <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#EFECE4]">
+              <a
+                href={`/holiday-calendar/${group.slug}/`}
+                class="font-mono text-[10px] uppercase tracking-wider text-[#C83E2B] hover:underline"
+              >
+                {group.market}
+              </a>
+              {group.items.length === 0 ? (
+                <p class="text-[#8C867C] mt-1">No major national holiday listed in {monthName}.</p>
+              ) : (
+                <ul class="mt-1 space-y-1 text-[#141413]">
+                  {group.items.map((h) => (
+                    <li class="flex justify-between gap-2">
+                      <span class="font-medium truncate">{h.name}</span>
+                      <span class="font-mono text-[10.5px] text-[#78716C] shrink-0">
+                        {monthName.slice(0, 3)} {h.day}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- All Months in Year Navigation Strip -->
+    <section class="no-print mt-10 pt-8 border-t border-[#E4DFD5]">
+      <h2 class="font-serif text-2xl text-[#141413] mb-4">
+        All {year} Monthly Calendars
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+        {
+          MONTH_NAMES.en.map((mName, idx) => {
+            const mNum = idx + 1;
+            const slug = MONTH_SLUGS.en[idx];
+            const active = mNum === month;
+            return (
+              <a
+                href={`/calendar/${year}/${slug}/`}
+                class:list={[
+                  'px-3.5 py-2.5 rounded-xl border text-xs font-medium text-center transition-colors',
+                  active
+                    ? 'bg-[#141413] text-[#FAF8F4] border-[#141413]'
+                    : 'bg-white border-[#E4DFD5] text-[#141413] hover:border-[#C83E2B]',
+                ]}
+              >
+                {mName} {year}
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/weekly-planner/',
+          eyebrow: '7-Day Schedule',
+          title: 'Printable Weekly Planner',
+          description: `Break ${monthName} ${year} down into focused 7-day priority sheets.`,
+        },
+        {
+          href: '/habit-tracker/',
+          eyebrow: 'Daily Consistency',
+          title: 'Monthly Habit Tracker',
+          description: `Track daily routines across all ${totalDays} days of ${monthName}.`,
+        },
+        {
+          href: '/photo-calendar',
+          eyebrow: 'Photo Studio',
+          title: 'Photo Calendar Creator',
+          description: 'Pair personal photography with crisp monthly dates at 300 DPI.',
+        },
+        {
+          href: '/blank-calendar/',
+          eyebrow: 'Clean Sheet',
+          title: 'Blank Printable Calendar',
+          description: 'Download an unadorned grid without holidays for custom scheduling.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

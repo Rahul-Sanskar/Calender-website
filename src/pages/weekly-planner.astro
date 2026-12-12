@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../components/seo/RelatedToolsGrid.astro';
+import { WeeklyPlannerTool } from '../components/tools/WeeklyPlannerTool';
+---
+
+<BaseLayout
+  title="Free Printable Weekly Planner — 7-Day Schedule & PDF | Daypress"
+  description="Plan any week across 7 crisp columns with Monday or Sunday start, global holidays, top weekly priorities, local browser auto-save, and instant vector PDF download."
+  canonicalPath="/weekly-planner/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Custom Planners', href: '/custom-planner/' },
+        { label: 'Weekly Planner' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-2.5 mb-8 no-print">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        7-Day Focus Sheet · ISO Week Numbers · Auto-Saved Locally
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Free Printable <span class="italic">Weekly</span> Planner.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Choose any week of the year, type your daily priorities directly into each column, toggle
+        Sunday or Monday start, and print or download a crisp landscape PDF sheet.
+      </p>
+    </div>
+
+    <WeeklyPlannerTool client:load />
+
+    <div class="mt-10">
+      <AdSlot slotName="weekly-planner-mid" size="leaderboard" />
+    </div>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/habit-tracker/',
+          eyebrow: 'Daily Streaks',
+          title: 'Monthly Habit Tracker',
+          description: 'Pair your weekly schedule with a 31-day daily habit grid.',
+        },
+        {
+          href: '/calendar',
+          eyebrow: 'Month View',
+          title: 'Interactive Monthly Calendar',
+          description: 'See the full month at a glance with click-to-type notes.',
+        },
+        {
+          href: '/studio?template=executive-weekly-sprint',
+          eyebrow: 'Design Studio',
+          title: 'Custom Weekly Desk Sheet',
+          description: 'Customize colors, fonts, dot-grid stock, and A4/Letter sizing.',
+        },
+        {
+          href: '/staff-schedule',
+          eyebrow: 'Team Shifts',
+          title: 'Staff Shift Schedule Maker',
+          description: 'Build weekly employee rosters with automatic hour totals.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

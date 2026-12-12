@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/common/AdSlot.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import { HolidaysDirectory } from '../../components/tools/HolidaysDirectory';
+import { COUNTRY_MARKETS } from '../../lib/seo/countryMarkets';
+---
+
+<BaseLayout
+  title="International Holiday Calendars 2026 & 2027 — US, UK, Canada, Australia, India | Daypress"
+  description="Browse country-specific printable holiday calendars for the United States, United Kingdom, Canada, Australia, India, Spain, Germany, and France with live countdowns and 10-year date schedules."
+  canonicalPath="/holiday-calendar/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Holiday Calendar' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-3 mb-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        8 International Markets · Local Paper Formats &amp; Week Starts
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[56px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Global <span class="italic">Holiday</span> &amp; Country Calendars.
+      </h1>
+      <p class="text-base text-[#57534E] leading-relaxed">
+        Select your country below for localized public holiday calendars, regional paper sizes (US
+        Letter vs. ISO A4), Sunday or Monday week conventions, and 10-year date schedules.
+      </p>
+    </div>
+
+    <!-- Country Market Hub Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+      {
+        COUNTRY_MARKETS.map((c) => (
+          <a
+            href={`/holiday-calendar/${c.slug}/`}
+            class="group bg-white rounded-2xl border border-[#E4DFD5] hover:border-[#C83E2B] p-5 flex flex-col justify-between gap-3 transition-colors"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold text-[#C83E2B]">{c.code}</span>
+                <span class="font-mono text-[9.5px] uppercase text-[#78716C]">
+                  {c.defaultPaper.toUpperCase()} · {c.weekStartsOn.slice(0, 3)}
+                </span>
+              </div>
+              <h2 class="font-serif text-2xl text-[#141413] group-hover:text-[#C83E2B] transition-colors mt-1">
+                {c.name}
+              </h2>
+              <p class="text-xs leading-relaxed text-[#57534E] mt-1.5 line-clamp-3">
+                {c.summary}
+              </p>
+            </div>
+            <span class="font-mono text-[10.5px] text-[#141413] group-hover:text-[#C83E2B]">
+              Open {c.demonym} Calendar →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <HolidaysDirectory client:load initialCountry="US" initialYear={2027} />
+
+    <div class="mt-12">
+      <AdSlot slotName="holiday-hub-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>

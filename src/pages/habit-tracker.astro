@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../components/seo/RelatedToolsGrid.astro';
+import { HabitTrackerTool } from '../components/tools/HabitTrackerTool';
+---
+
+<BaseLayout
+  title="Free Printable Monthly Habit Tracker — 31-Day PDF & Online Check-Off | Daypress"
+  description="Build a free printable monthly habit tracker calibrated to the exact days and weekdays of any month. Track habits online or export blank checkboxes as a crisp PDF."
+  canonicalPath="/habit-tracker/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Custom Planners', href: '/custom-planner/' },
+        { label: 'Habit Tracker' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-2.5 mb-8 no-print">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2F5241]">
+        Exact Month-Length Grid · Online &amp; Pen-and-Paper Modes
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Printable Monthly <span class="italic">Habit</span> Tracker.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Add your daily routines, check off progress interactively with live completion rates, or
+        toggle blank checkboxes to download a crisp landscape PDF for your desk or fridge.
+      </p>
+    </div>
+
+    <HabitTrackerTool client:load />
+
+    <div class="mt-10">
+      <AdSlot slotName="habit-tracker-mid" size="leaderboard" />
+    </div>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/weekly-planner/',
+          eyebrow: '7-Day Focus',
+          title: 'Printable Weekly Planner',
+          description: 'Schedule daily tasks and top weekly priorities side by side.',
+        },
+        {
+          href: '/academic-calendar/',
+          eyebrow: 'Study Goals',
+          title: 'Academic Year Calendar',
+          description: 'Plan exams, terms, and semester deadlines cleanly.',
+        },
+        {
+          href: '/blank-calendar/',
+          eyebrow: 'Minimal Grid',
+          title: 'Blank Printable Calendar',
+          description: 'Clean empty monthly sheets for bullet journaling and logs.',
+        },
+        {
+          href: '/studio',
+          eyebrow: 'Design Studio',
+          title: 'Custom Graphic Studio',
+          description: 'Design decorative photo and typographic planners from scratch.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '../lib/config/siteConfig';
+import { StudioLoader } from '../components/design-studio/StudioLoader';
+
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendar Design Studio — Custom Photo & Graphic Calendar Editor | Daypress</title>
+    <meta
+      name="description"
+      content="Professional browser-based calendar design studio. Upload personal photos, drag, resize, crop, add text, birthdays, and global holidays, and export print-ready A4, A3, Letter, and Legal PDF or PNG calendars."
+    />
+    <link rel="canonical" href={`${SITE_CONFIG.siteUrl}/studio/`} />
+    {
+      SITE_CONFIG.googleSiteVerification && (
+        <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#111110" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href={fontsHref}
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href={fontsHref} />
+    </noscript>
+  </head>
+  <body class="bg-[#111110] text-[#FAF8F4] antialiased overflow-hidden">
+    <!-- Intentionally ad-free editor viewport for clean UX and AdSense policy compliance -->
+    <StudioLoader client:only="react" />
+  </body>
+</html>

@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/common/AdSlot.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../../components/seo/RelatedToolsGrid.astro';
+import {
+  buildMonthMatrix,
+  getMonthSlug,
+  isLeapYear,
+} from '../../lib/calendar/dateEngine';
+import { getHolidayMapForYear, getHolidaysForYear } from '../../lib/calendar/holidays';
+import { COUNTRY_MARKETS } from '../../lib/seo/countryMarkets';
+
+export function getStaticPaths() {
+  return [2025, 2026, 2027, 2028].map((y) => ({
+    params: { year: String(y) },
+  }));
+}
+
+const year = Number(Astro.params.year);
+const months = Array.from({ length: 12 }, (_, idx) =>
+  buildMonthMatrix(year, idx + 1, 'sunday', 'en')
+);
+const holidays = getHolidaysForYear(year, 'US');
+const holidayMap = getHolidayMapForYear(year, 'US');
+
+const leap = isLeapYear(year);
+const totalDays = leap ? 366 : 365;
+const jan1Dow = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  timeZone: 'UTC',
+}).format(new Date(Date.UTC(year, 0, 1)));
+---
+
+<BaseLayout
+  title={`${year} Calendar — Free Printable Yearly Calendar & Holidays | Daypress`}
+  description={`View and print the complete ${year} yearly calendar on one page. ${totalDays} days starting on ${jan1Dow}, clickable monthly planners, US/UK/CA/AU/IN holidays, and instant Letter or A4 PDF export.`}
+  canonicalPath={`/calendar/${year}/`}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Printable Calendar', href: '/printable-calendar/' },
+        { label: `${year} Calendar` },
+      ]}
+    />
+
+    <!-- Top Header Bar -->
+    <div class="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+          Annual Reference · {totalDays} Days · {leap ? 'Leap Year' : 'Common Year'}
+        </p>
+        <h1 class="font-serif text-[42px] sm:text-[54px] leading-none text-[#141413] mt-1">
+          {year} Yearly Calendar
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        {[2025, 2026, 2027, 2028].map((y) => (
+          <a
+            href={`/calendar/${y}/`}
+            class:list={[
+              'px-3.5 py-2 rounded-full text-xs font-mono transition-colors border',
+              y === year
+                ? 'bg-[#141413] text-[#FAF8F4] border-[#141413]'
+                : 'bg-white text-[#57534E] border-[#DFD9CE] hover:border-[#141413]',
+            ]}
+          >
+            {y}
+          </a>
+        ))}
+        <a
+          href={`/builder?layout=yearly&year=${year}`}
+          class="px-4 py-2 rounded-full bg-[#141413] hover:bg-[#2B2926] text-[#FAF8F4] text-xs font-semibold transition-colors"
+        >
+          Download {year} PDF
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="px-4 py-2 rounded-full bg-[#C83E2B] hover:bg-[#A62F1F] text-[#FAF8F4] text-xs font-semibold transition-colors cursor-pointer"
+        >
+          Print {year}
+        </button>
+      </div>
+    </div>
+
+    <!-- Printable 12-Month Reference Sheet -->
+    <div class="print-full paper-grain bg-white rounded-2xl border border-[#DED8CE] paper-sheet-shadow p-5 sm:p-9">
+      <div class="flex items-baseline justify-between pb-4 mb-6 border-b-2 border-[#141413]">
+        <span class="font-serif text-3xl sm:text-4xl text-[#141413]">{year} Annual Overview</span>
+        <span class="font-mono text-xs text-[#C83E2B] uppercase tracking-widest">12 Months</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+        {
+          months.map((m) => {
+            const slug = getMonthSlug(m.month, 'en');
+            return (
+              <div class="space-y-2">
+                <div class="flex items-baseline justify-between border-b border-[#C83E2B] pb-1">
+                  <a
+                    href={`/calendar/${year}/${slug}/`}
+                    class="font-serif text-xl text-[#141413] hover:text-[#C83E2B] transition-colors"
+                  >
+                    {m.monthName}
+                  </a>
+                  <a
+                    href={`/calendar/${year}/${slug}/`}
+                    class="no-print font-mono text-[9.5px] text-[#8C867C] hover:text-[#C83E2B]"
+                  >
+                    Open →
+                  </a>
+                </div>
+
+                <div class="grid grid-cols-7 text-center font-mono text-[10px] uppercase text-[#78716C]">
+                  {m.shortWeekdayLabels.map((lbl) => (
+                    <span>{lbl.slice(0, 2)}</span>
+                  ))}
+                </div>
+
+                <div class="grid grid-cols-7 text-center gap-y-1 text-xs tabular-nums">
+                  {m.weeks.flatMap((wk) =>
+                    wk.days.map((cell) => {
+                      const isHol = (holidayMap[cell.dateKey]?.length ?? 0) > 0;
+                      return (
+                        <div
+                          class:list={[
+                            'py-1 rounded',
+                            cell.inCurrentMonth && cell.isWeekend ? 'bg-[#FAF8F4]' : '',
+                            isHol ? 'font-bold text-[#C83E2B] bg-[#FBF1EE]' : 'text-[#141413]',
+                            !cell.inCurrentMonth ? 'opacity-0 pointer-events-none' : '',
+                          ]}
+                          title={isHol ? holidayMap[cell.dateKey][0].name : undefined}
+                        >
+                          {cell.day}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <!-- Highlighted Holiday Legend -->
+      <div class="mt-8 pt-6 border-t border-[#E4DFD5]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C83E2B]">
+            {year} Major US Holidays
+          </h2>
+          <div class="no-print flex flex-wrap items-center gap-2 text-xs">
+            {COUNTRY_MARKETS.slice(0, 5).map((c) => (
+              <a
+                href={`/holiday-calendar/${c.slug}/`}
+                class="px-2.5 py-0.5 rounded-full bg-[#FAF8F4] border border-[#E4DFD5] hover:border-[#C83E2B] text-[#141413]"
+              >
+                {c.demonym} Holidays
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2 text-xs">
+          {
+            holidays
+              .filter((h) => h.type === 'public')
+              .map((h) => (
+                <div class="flex items-baseline justify-between gap-2 py-1 border-b border-[#F3EFE7]">
+                  <span class="font-medium text-[#141413]">{h.name}</span>
+                  <span class="font-mono text-[11px] text-[#C83E2B] shrink-0 tabular-nums">
+                    {h.date}
+                  </span>
+                </div>
+              ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <AdSlot slotName="yearly-below-grid" size="leaderboard" />
+    </div>
+
+    <!-- Original Year-Specific Reference Details -->
+    <section class="no-print mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#57534E]">
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">{year} Calendar Facts</h2>
+        <p class="leading-relaxed">
+          {year} is a <strong>{leap ? 'leap year with 366 days' : 'common year with 365 days'}</strong>,
+          starting on a <strong>{jan1Dow}</strong>. February {year} contains{' '}
+          <strong>{leap ? '29 days' : '28 days'}</strong> across 52 full weeks.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">International Paper Formats</h2>
+        <p class="leading-relaxed">
+          Need a wall poster or metric sheet? Open the{' '}
+          <a href={`/builder?layout=yearly&year=${year}`} class="text-[#C83E2B] underline">PDF Builder</a>{' '}
+          to export {year} in US Letter, ISO A4, A3, Legal, 11×17 Ledger, or 18×24 Poster formats.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Fiscal & Academic Editions</h2>
+        <p class="leading-relaxed">
+          Planning a school year or accounting period? Switch to our{' '}
+          <a href="/academic-calendar/" class="text-[#C83E2B] underline">Academic Calendar</a> or{' '}
+          <a href="/fiscal-calendar/" class="text-[#C83E2B] underline">Fiscal Calendar</a> tools for
+          August, April, July, or October start dates.
+        </p>
+      </div>
+    </section>
+
+    <RelatedToolsGrid
+      heading={`More ${year} Printable Planners`}
+      links={[
+        {
+          href: '/printable-calendar/',
+          eyebrow: 'Print Hub',
+          title: 'Printable Calendar Builder',
+          description: 'Customize monthly, two-month, four-month, and annual PDFs.',
+        },
+        {
+          href: '/blank-calendar/',
+          eyebrow: 'Minimal Grid',
+          title: 'Blank Printable Calendar',
+          description: 'Clean empty grids ready for handwriting, schools, and offices.',
+        },
+        {
+          href: '/studio',
+          eyebrow: 'Graphic Editor',
+          title: 'Calendar Design Studio',
+          description: 'Add personal photos, headings, birthdays, and custom paper textures.',
+        },
+        {
+          href: '/excel-calendar',
+          eyebrow: 'Spreadsheet',
+          title: `${year} Excel (.xlsx) Calendar`,
+          description: 'Download 12 formatted monthly tabs for Excel and Google Sheets.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

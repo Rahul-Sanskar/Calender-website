@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/common/AdSlot.astro';
+import { InteractiveMonthlyCalendar } from '../../components/calendar/InteractiveMonthlyCalendar';
+
+const currentYear = 2026;
+const currentMonth = 12;
+---
+
+<BaseLayout
+  title="Printable Monthly Calendar — Click to Add Notes & Print Free | Daypress"
+  description="Free interactive monthly calendar. Click any date to add notes, toggle global holidays, switch Sunday or Monday start, export vector PDF or .ics, and print cleanly."
+  canonicalPath="/calendar"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 no-print">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+          Instant Utility · Zero Sign-Up
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-[#141413] mt-1">
+          Interactive Monthly Calendar
+        </h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a
+          href="/calendar/2026"
+          class="px-3.5 py-1.5 rounded-full border border-[#DFD9CE] bg-white hover:border-[#141413] text-[#141413] font-medium transition-colors"
+        >
+          2026 Yearly View
+        </a>
+        <a
+          href="/calendar/2027"
+          class="px-3.5 py-1.5 rounded-full border border-[#DFD9CE] bg-white hover:border-[#141413] text-[#141413] font-medium transition-colors"
+        >
+          2027 Yearly View
+        </a>
+        <a
+          href="/builder"
+          class="px-3.5 py-1.5 rounded-full bg-[#141413] text-[#FAF8F4] font-medium hover:bg-[#C83E2B] transition-colors"
+        >
+          Customize Paper & Layout →
+        </a>
+      </div>
+    </div>
+
+    <InteractiveMonthlyCalendar
+      client:load
+      initialYear={currentYear}
+      initialMonth={currentMonth}
+      locale="en"
+    />
+
+    <div class="mt-10">
+      <AdSlot slotName="monthly-below-grid" size="leaderboard" />
+    </div>
+
+    <!-- SEO & Helpful Quick Links -->
+    <section class="no-print mt-12 pt-10 border-t border-[#E4DFD5] grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-[#57534E]">
+      <div>
+        <h3 class="font-serif text-2xl text-[#141413] mb-2">Built for effortless printing</h3>
+        <p class="leading-relaxed">
+          Every navigation bar, toolbar, and ad container automatically hides when you print.
+          Choose portrait or landscape in your printer dialog, or click <strong>Download PDF</strong>
+          for exact US Letter vector output.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl text-[#141413] mb-2">Private local auto-save</h3>
+        <p class="leading-relaxed">
+          Your notes are stored directly in your browser’s <code>localStorage</code> instead of
+          size-limited cookies. Use the <strong>Share</strong> button to generate a compressed URL
+          containing your month’s notes without creating an account.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl text-[#141413] mb-2">Need custom paper or photos?</h3>
+        <p class="leading-relaxed">
+          Open the <a href="/builder" class="text-[#C83E2B] underline">Custom PDF Builder</a> for
+          A4, Legal, 11×17, and Poster formats, or design a 12-month keepsake in our{' '}
+          <a href="/photo-calendar" class="text-[#C83E2B] underline">Photo-Calendar Studio</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,340 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/common/AdSlot.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../../components/seo/RelatedToolsGrid.astro';
+
+const faqs = [
+  {
+    q: 'Why does my calendar look slightly shrunk or cut off when printed?',
+    a: 'Most home inkjet and laser printers have a physical 4–6 mm unprintable margin around the edge of the paper. If your browser or PDF viewer defaults to "Fit to Page" on a mismatched paper size (for example printing US Letter onto ISO A4), grids shrink unevenly. Always match the paper size in Daypress to the physical paper loaded in your tray, then choose "Actual Size (100%)" in your print dialog.',
+  },
+  {
+    q: 'What resolution do my photos need for a sharp 300-DPI photo calendar?',
+    a: 'For crisp photo reproduction without pixelation, aim for at least 300 pixels per inch of printed width and height. On a landscape US Letter or A4 calendar where the photo occupies roughly 10 × 5.5 inches, a 3000 × 1650 px photo (around 5 megapixels or higher) prints tack-sharp. Modern smartphone cameras typically capture 12 MP (4032 × 3024 px), which easily exceeds 300 DPI for desk and wall calendars.',
+  },
+  {
+    q: 'Should I choose matte or glossy paper for a printable calendar?',
+    a: 'Matte or uncoated 120–170 gsm paper is almost always best for calendars because you can write directly in date boxes with ballpoint pens, gel pens, or pencils without smudging, and matte paper eliminates ceiling-light glare on wall calendars. Reserve satin or luster photo paper for photo-heavy poster calendars that you do not plan to write on.',
+  },
+  {
+    q: 'How do I print a double-sided 12-month calendar without upside-down backs?',
+    a: 'In your printer dialog, enable two-sided (duplex) printing and select "Flip on Short Edge" for landscape calendars or "Flip on Long Edge" for portrait calendars. Print pages 1–2 as a quick test sheet before printing all 12 months.',
+  },
+];
+
+const paperSpecs = [
+  {
+    name: 'US Letter',
+    region: 'US, Canada, Mexico',
+    dimensions: '8.5 × 11 in (215.9 × 279.4 mm)',
+    photoPixels: '2550 × 3300 px @ 300 DPI',
+    bestFor: 'Everyday home, school, and North American office printers',
+  },
+  {
+    name: 'ISO A4',
+    region: 'UK, Europe, Australia, India',
+    dimensions: '210 × 297 mm (8.27 × 11.69 in)',
+    photoPixels: '2480 × 3508 px @ 300 DPI',
+    bestFor: 'International standard binders, desk planners, and wall clipboards',
+  },
+  {
+    name: 'US Legal',
+    region: 'North America',
+    dimensions: '8.5 × 14 in (215.9 × 355.6 mm)',
+    photoPixels: '2550 × 4200 px @ 300 DPI',
+    bestFor: 'Tall schedules, legal deadlines, and roomy daily note boxes',
+  },
+  {
+    name: 'ISO A3 / Tabloid (11×17")',
+    region: 'Global / Print Shops',
+    dimensions: '297 × 420 mm / 11 × 17 in',
+    photoPixels: '3508 × 4961 px @ 300 DPI',
+    bestFor: 'Family command centers, classroom walls, and team sprint boards',
+  },
+  {
+    name: 'Wall Poster (18×24")',
+    region: 'Print Shops & Framing',
+    dimensions: '18 × 24 in (457 × 610 mm)',
+    photoPixels: '3600 × 4800 px @ 200+ DPI',
+    bestFor: 'Full-year at-a-glance wall calendars and gallery-framed photo calendars',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'How to Print Calendars at Home & Print Shops: Paper Sizes, Margins & 300-DPI Guide',
+    description:
+      'Complete practical printing guide for Letter, A4, A3, Legal, and photo calendars: exact printer dialog settings, paper weights, safe margins, and 300-DPI photo prep.',
+    author: {
+      '@type': 'Organization',
+      name: 'Daypress',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Daypress',
+    },
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="How to Print Calendars Clearly — Letter, A4, A3, Margins & 300-DPI Guide | Daypress"
+  description="Practical guide to printing crisp calendars at home or at a local print shop: US Letter vs A4 sizing, exact print dialog settings, paper weights, and 300-DPI photo tips."
+  canonicalPath="/guides/how-to-print-calendars/"
+  structuredData={structuredData}
+>
+  <article class="bg-[#FAF8F4] py-10 sm:py-14">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Printable Calendar', href: '/printable-calendar/' },
+          { label: 'Printing Guide' },
+        ]}
+      />
+
+      <header class="mb-10 border-b border-[#E4DFD5] pb-8">
+        <span class="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#C83E2B]">
+          Print Production Guide
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl text-[#141413] tracking-tight mt-2 leading-[1.08]">
+          How to Print Calendars at Home &amp; Print Shops Without Cropping or Blurry Grids
+        </h1>
+        <p class="text-base sm:text-lg text-[#57534E] mt-4 leading-relaxed max-w-3xl">
+          Every Daypress calendar exports as a sharp vector PDF (and optional 300-DPI photo sheet) built
+          specifically for standard physical paper dimensions. Follow these quick print checks to get crisp
+          hairline grids, balanced margins, and writable pages on the very first print.
+        </p>
+      </header>
+
+      <!-- Section 1: Paper Size Reference Table -->
+      <section class="mb-12">
+        <h2 class="font-serif text-3xl text-[#141413] mb-3">
+          1. Match Your Paper Format Before Downloading
+        </h2>
+        <p class="text-sm sm:text-base text-[#57534E] leading-relaxed mb-5">
+          The most common cause of uneven borders is downloading a US Letter PDF and printing it onto ISO A4
+          paper (or vice versa). Letter is slightly wider and shorter than A4, so forcing one onto the other
+          compresses margins on two edges while leaving gaps on the remaining two. Select your exact physical
+          sheet size inside Daypress before clicking <strong>Download PDF</strong>.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-[#E4DFD5] bg-white">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-[#E4DFD5] bg-[#F5F2EC] font-mono text-[10px] uppercase tracking-wider text-[#57534E]">
+                <th class="py-3.5 px-4">Paper Size</th>
+                <th class="py-3.5 px-4">Primary Region</th>
+                <th class="py-3.5 px-4">Exact Dimensions</th>
+                <th class="py-3.5 px-4">Full-Bleed 300-DPI</th>
+                <th class="py-3.5 px-4">Best Use</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EFECE6] text-[#292524]">
+              {
+                paperSpecs.map((spec) => (
+                  <tr class="hover:bg-[#FAF8F4]/70">
+                    <td class="py-3.5 px-4 font-semibold text-[#141413] whitespace-nowrap">{spec.name}</td>
+                    <td class="py-3.5 px-4 text-xs text-[#57534E]">{spec.region}</td>
+                    <td class="py-3.5 px-4 font-mono text-xs whitespace-nowrap">{spec.dimensions}</td>
+                    <td class="py-3.5 px-4 font-mono text-xs text-[#C83E2B] whitespace-nowrap">{spec.photoPixels}</td>
+                    <td class="py-3.5 px-4 text-xs text-[#57534E]">{spec.bestFor}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Printer Dialog Settings -->
+      <section class="mb-12">
+        <h2 class="font-serif text-3xl text-[#141413] mb-3">
+          2. Exact Printer Dialog Settings for Clean Edges
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+          <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6">
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">Step A · Scaling</span>
+            <h3 class="font-serif text-xl text-[#141413] mt-1">Choose “Actual Size” or “100%”</h3>
+            <p class="text-sm text-[#57534E] mt-2 leading-relaxed">
+              Daypress PDFs already include safe print margins (minimum 0.4 in / 10 mm on standard sheets) so
+              no grid line falls into a printer’s hardware dead zone. Selecting <strong>Actual Size (100%)</strong>
+              keeps typography razor-sharp and prevents double-shrinking margins.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6">
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">Step B · Orientation</span>
+            <h3 class="font-serif text-xl text-[#141413] mt-1">Verify Auto-Portrait / Landscape</h3>
+            <p class="text-sm text-[#57534E] mt-2 leading-relaxed">
+              Standard PDF viewers (Adobe Acrobat, Preview on macOS, Chrome, Edge) detect each page’s
+              orientation automatically. If your printer driver overrides it, manually toggle
+              <strong>Landscape</strong> for wide monthly desk sheets or <strong>Portrait</strong> for
+              photo wall calendars.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6">
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">Step C · Ink Economy</span>
+            <h3 class="font-serif text-xl text-[#141413] mt-1">Black &amp; White vs. Color Quality</h3>
+            <p class="text-sm text-[#57534E] mt-2 leading-relaxed">
+              Minimalist monthly calendars use clean hairline borders and light ink coverage so you can print
+              12 months on standard office paper in grayscale without soaking the sheet. For photo calendars,
+              switch print quality to <strong>Best / High</strong> and match the media type to matte photo paper.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6">
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">Step D · Duplex</span>
+            <h3 class="font-serif text-xl text-[#141413] mt-1">Double-Sided Flipping Rule</h3>
+            <p class="text-sm text-[#57534E] mt-2 leading-relaxed">
+              Printing 12 months back-to-back saves half the paper for binder inserts. Use
+              <strong>Flip on Long Edge</strong> for portrait sheets and <strong>Flip on Short Edge</strong>
+              for landscape sheets—or spiral-bind landscape sheets along the top edge.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compliant Mid-Article Ad Placement (hidden automatically if AdSense env vars are not set) -->
+      <AdSlot slotName="guide-mid-article" size="rectangle" />
+
+      <!-- Section 3: Paper Weight & Finish -->
+      <section class="mb-12 mt-10">
+        <h2 class="font-serif text-3xl text-[#141413] mb-3">
+          3. Choosing the Right Paper Weight (gsm / lb)
+        </h2>
+        <p class="text-sm sm:text-base text-[#57534E] leading-relaxed mb-5">
+          Standard copier paper (75–80 gsm / 20 lb) works well for temporary monthly checklists, but stepping
+          up in paper thickness transforms how a calendar feels on a wall or desk and prevents marker bleed-through.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white border border-[#E4DFD5] p-5">
+            <p class="font-mono text-xs text-[#C83E2B]">100–120 gsm (28–32 lb)</p>
+            <h3 class="font-serif text-lg text-[#141413] mt-1">Everyday Desk &amp; Binder</h3>
+            <p class="text-xs text-[#57534E] mt-2 leading-relaxed">
+              Opaque enough for highlighters and gel pens without ghosting. Feeds effortlessly through every
+              home inkjet and laser tray.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-[#E4DFD5] p-5">
+            <p class="font-mono text-xs text-[#C83E2B]">160–200 gsm (60–80 lb cover)</p>
+            <h3 class="font-serif text-lg text-[#141413] mt-1">Photo &amp; Wall Calendars</h3>
+            <p class="text-xs text-[#57534E] mt-2 leading-relaxed">
+              Flat matte archival cardstock prevents curling on walls, holds rich photographic color, and
+              remains easy to write birthdays onto.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-[#E4DFD5] p-5">
+            <p class="font-mono text-xs text-[#C83E2B]">250–300 gsm (90–110 lb cover)</p>
+            <h3 class="font-serif text-lg text-[#141413] mt-1">Standing Desk Cards</h3>
+            <p class="text-xs text-[#57534E] mt-2 leading-relaxed">
+              Ideal for wooden desk easel stands or framed seasonal art prints. Check your printer’s rear
+              straight-through feed tray before loading heavy cardstock.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Photo Calendar Prep -->
+      <section class="mb-12 rounded-2xl bg-[#141413] text-[#FAF8F4] p-7 sm:p-9">
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E6A394]">
+          Private Local Processing
+        </span>
+        <h2 class="font-serif text-3xl text-white mt-2">
+          Preparing Personal Photos for 300-DPI Print Output
+        </h2>
+        <p class="text-sm text-[#C8C2B8] mt-3 leading-relaxed">
+          When you build a photo calendar in the Daypress Design Studio, your photographs stay 100% inside your
+          own browser—nothing is compressed by a remote server or uploaded to the cloud. For the crispest
+          print results:
+        </p>
+        <ul class="mt-4 space-y-2.5 text-sm text-[#E5E0D8] list-disc pl-5">
+          <li>Use original camera roll files rather than messaging-app screenshots (which downscale images).</li>
+          <li>Watch the live DPI badge in the studio: green (300+ DPI) ensures tack-sharp print clarity.</li>
+          <li>Leave breathing room around faces near frame edges in case your printer trims 3–4 mm at the border.</li>
+          <li>Export as PDF for print shops (preserves crisp vector grid lines) or high-res PNG for digital sharing.</li>
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="/studio/"
+            class="inline-flex items-center px-5 py-2.5 rounded-full bg-[#C83E2B] hover:bg-[#D94A36] text-white text-xs font-semibold transition-colors"
+          >
+            Open Photo Calendar Studio →
+          </a>
+          <a
+            href="/printable-calendar/"
+            class="inline-flex items-center px-5 py-2.5 rounded-full border border-white/25 hover:border-white text-white text-xs font-medium transition-colors"
+          >
+            Quick Printable Calendar
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 5: FAQ -->
+      <section class="mb-6">
+        <h2 class="font-serif text-3xl text-[#141413] mb-5">Frequently Asked Printing Questions</h2>
+        <div class="space-y-3">
+          {
+            faqs.map((faq) => (
+              <details class="group rounded-2xl bg-white border border-[#E4DFD5] p-5">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-serif text-lg text-[#141413]">
+                  <span>{faq.q}</span>
+                  <span class="font-mono text-xs text-[#C83E2B] group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="text-sm text-[#57534E] leading-relaxed mt-3 pt-3 border-t border-[#EFECE6]">
+                  {faq.a}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <RelatedToolsGrid
+        heading="Ready to Print Your Calendar?"
+        links={[
+          {
+            href: '/printable-calendar/',
+            eyebrow: 'Fast Generator',
+            title: 'Printable Calendar Hub',
+            description: 'Generate clean Letter, A4, or Legal calendars with zero signup.',
+          },
+          {
+            href: '/studio/',
+            eyebrow: '300-DPI Studio',
+            title: 'Calendar Design Studio',
+            description: 'Add personal photos, custom fonts, birthdays, and templates.',
+          },
+          {
+            href: '/templates/',
+            eyebrow: '22+ Designs',
+            title: 'Template Gallery',
+            description: 'Browse minimalist, photo, floral, academic, and wall templates.',
+          },
+          {
+            href: '/calendar/2027/',
+            eyebrow: 'Full Year',
+            title: '2027 Yearly Calendar',
+            description: 'Print a 12-month at-a-glance sheet or jump to any 2027 month.',
+          },
+        ]}
+      />
+    </div>
+  </article>
+</BaseLayout>

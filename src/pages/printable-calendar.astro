@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../components/seo/RelatedToolsGrid.astro';
+import { CustomCalendarBuilder } from '../components/builder/CustomCalendarBuilder';
+---
+
+<BaseLayout
+  title="Free Printable Calendar 2026 & 2027 — Yearly & Monthly PDFs | Daypress"
+  description="Create and download free printable yearly and monthly calendars in vector PDF format. Supports US Letter, ISO A4, A3, Legal, 11x17, and Poster sizes with Sunday or Monday starts."
+  canonicalPath="/printable-calendar/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Printable Calendar' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-2.5 mb-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Free Vector PDF Generator · Letter · A4 · A3 · Legal
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Free <span class="italic">Printable</span> Calendars for 2026 &amp; 2027.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Customize a one-page yearly overview, twelve individual monthly sheets, or multi-month
+        handouts below. Every PDF renders locally in crisp print-shop vectors with zero watermarks.
+      </p>
+    </div>
+
+    <CustomCalendarBuilder
+      client:load
+      initialOverrides={{ year: 2027, layout: 'yearly', paperSize: 'letter', orientation: 'landscape', daySize: 'big' }}
+    />
+
+    <div class="mt-10">
+      <AdSlot slotName="printable-hub-mid" size="leaderboard" />
+    </div>
+
+    <section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#57534E]">
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">US Letter vs. ISO A4 Printing</h2>
+        <p class="leading-relaxed">
+          For printers in the United States and Canada, choose <strong>US Letter (8.5 × 11 in)</strong>.
+          For the UK, Australia, India, and Europe, select <strong>ISO A4 (210 × 297 mm)</strong> or
+          <strong>A3</strong> for exact margin alignment without printer scaling distortion.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Quick Year Jumps</h2>
+        <p class="leading-relaxed">
+          Jump straight to interactive annual reference sheets for{' '}
+          <a href="/calendar/2026/" class="text-[#C83E2B] underline">2026</a>,{' '}
+          <a href="/calendar/2027/" class="text-[#C83E2B] underline">2027</a>, or{' '}
+          <a href="/calendar/2028/" class="text-[#C83E2B] underline">2028</a>, or open{' '}
+          <a href="/calendar/2027/january/" class="text-[#C83E2B] underline">January 2027</a> to
+          type notes directly on the grid.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#E4DFD5] p-6 space-y-2">
+        <h2 class="font-serif text-2xl text-[#141413]">Need Photos or Decorative Layouts?</h2>
+        <p class="leading-relaxed">
+          Explore 22 editable designs in our{' '}
+          <a href="/templates" class="text-[#C83E2B] underline">Template Gallery</a> or launch the{' '}
+          <a href="/studio" class="text-[#C83E2B] underline">Calendar Design Studio</a> to add
+          personal photographs, custom fonts, and birthdays.
+        </p>
+      </div>
+    </section>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/blank-calendar/',
+          eyebrow: 'Clean Grid',
+          title: 'Blank Printable Calendar',
+          description: 'Uncluttered empty grids with zero holidays for manual notes.',
+        },
+        {
+          href: '/academic-calendar/',
+          eyebrow: 'Aug – Jul',
+          title: 'Academic Calendar',
+          description: 'School-year calendars starting in August or September with notes.',
+        },
+        {
+          href: '/fiscal-calendar/',
+          eyebrow: 'Q1 – Q4',
+          title: 'Fiscal Year Calendar',
+          description: 'US Federal, UK/India Apr–Mar, and Australia Jul–Jun fiscal layouts.',
+        },
+        {
+          href: '/holiday-calendar/',
+          eyebrow: 'International',
+          title: 'Country Holiday Calendars',
+          description: 'US, UK, Canada, Australia, India, Spain, Germany, and France.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

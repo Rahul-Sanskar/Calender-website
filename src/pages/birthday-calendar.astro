@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../components/seo/RelatedToolsGrid.astro';
+import { BirthdayCalendarTool } from '../components/tools/BirthdayCalendarTool';
+---
+
+<BaseLayout
+  title="Free Printable Birthday Calendar — Perpetual 12-Month Keepsake | Daypress"
+  description="Create and print a perpetual birthday and anniversary calendar free online. Add family dates, auto-calculate ages for 2027, save locally, and download a crisp PDF."
+  canonicalPath="/birthday-calendar/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Custom Planners', href: '/custom-planner/' },
+        { label: 'Birthday Calendar' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-2.5 mb-8 no-print">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Perpetual Keepsake · Auto-Calculates Ages
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Printable <span class="italic">Birthday</span> &amp; Anniversary Calendar.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Keep every family birthday and milestone organized across all twelve months. Add optional
+        birth years to automatically see turning ages, save privately in your browser, and print or
+        download a clean PDF sheet.
+      </p>
+    </div>
+
+    <BirthdayCalendarTool client:load />
+
+    <div class="mt-10">
+      <AdSlot slotName="birthday-calendar-mid" size="leaderboard" />
+    </div>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/studio?template=perpetual-birthday-keepsake',
+          eyebrow: 'Design Studio',
+          title: 'Photo Birthday Calendar',
+          description: 'Combine personal family photos with marked birthday dates in /studio.',
+        },
+        {
+          href: '/photo-calendar',
+          eyebrow: '12-Month Book',
+          title: '12-Month Photo Calendar',
+          description: 'Create a full 12-month family gift calendar with birthdays highlighted.',
+        },
+        {
+          href: '/templates',
+          eyebrow: 'Templates',
+          title: 'Family Photo Templates',
+          description: 'Browse dual-photo collages, kids charts, and keepsake layouts.',
+        },
+        {
+          href: '/calendar/2027/',
+          eyebrow: 'Annual View',
+          title: '2027 Yearly Calendar',
+          description: 'Full 12-month reference view with US and global holidays.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

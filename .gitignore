@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs & Astro generated cache
+dist/
+.astro/
+
+# Local environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Logs & temp caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/common/AdSlot.astro';
+import { InteractiveMonthlyCalendar } from '../../components/calendar/InteractiveMonthlyCalendar';
+---
+
+<BaseLayout
+  title="Calendario Imprimible Gratis 2026 y 2027 — PDF y Notas | Daypress"
+  description="Crea e imprime calendarios mensuales y anuales gratis en PDF. Añade notas haciendo clic en cualquier día, incluye festivos de España o tu país, y descarga sin registro."
+  canonicalPath="/es"
+  lang="es"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <div class="max-w-3xl space-y-3 mb-8 no-print">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Edición en Español · Gratis y Sin Registro
+      </p>
+      <h1 class="font-serif text-[40px] sm:text-[52px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Calendario mensual <span class="italic">imprimible</span> con notas y PDF.
+      </h1>
+      <p class="text-base text-[#57534E] leading-relaxed">
+        Haz clic en cualquier fecha para añadir recordatorios, incluye días festivos en un clic y
+        descarga tu calendario vectorial en PDF o archivo <code>.ics</code>.
+      </p>
+    </div>
+
+    <InteractiveMonthlyCalendar
+      client:load
+      initialYear={2026}
+      initialMonth={12}
+      locale="es"
+      initialWeekStart="monday"
+    />
+
+    <div class="mt-12">
+      <AdSlot slotName="es-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  dark?: boolean;
+}
+
+const { items, dark = false } = Astro.props;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://daypress.app';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href
+      ? {
+          item: `${siteOrigin}${item.href.startsWith('/') ? item.href : `/${item.href}`}`,
+        }
+      : {}),
+  })),
+};
+---
+
+<nav
+  aria-label="Breadcrumb"
+  class:list={[
+    'no-print mb-5 font-mono text-[11px] flex flex-wrap items-center gap-1.5',
+    dark ? 'text-[#8C867C]' : 'text-[#78716C]',
+  ]}
+>
+  {
+    items.map((item, idx) => (
+      <>
+        {idx > 0 && <span aria-hidden="true" class="opacity-50">/</span>}
+        {item.href && idx < items.length - 1 ? (
+          <a
+            href={item.href}
+            class:list={[
+              'transition-colors',
+              dark ? 'hover:text-[#FAF8F4]' : 'hover:text-[#141413]',
+            ]}
+          >
+            {item.label}
+          </a>
+        ) : (
+          <span
+            aria-current="page"
+            class:list={[dark ? 'text-[#FAF8F4]' : 'text-[#141413] font-medium']}
+          >
+            {item.label}
+          </span>
+        )}
+      </>
+    ))
+  }
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />

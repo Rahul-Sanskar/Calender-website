@@ -1,0 +1,57 @@
+---
+import {
+  isAdSenseConfigured,
+  resolveAdSlotId,
+  SITE_CONFIG,
+} from '../../lib/config/siteConfig';
+
+interface Props {
+  slotName: string;
+  size: 'leaderboard' | 'skyscraper' | 'rectangle' | 'mobile-banner';
+  slotId?: string;
+  className?: string;
+}
+
+const { slotName, size, slotId, className = '' } = Astro.props;
+
+const resolvedSlotId = resolveAdSlotId(size, slotId);
+const shouldRender = isAdSenseConfigured() && Boolean(resolvedSlotId);
+
+// Strict CLS-safe reserved container sizing matching IAB standard footprints
+const containerClasses: Record<Props['size'], string> = {
+  leaderboard: 'min-h-[116px] sm:min-h-[110px] max-w-[728px] w-full mx-auto',
+  skyscraper: 'min-h-[620px] w-[160px]',
+  rectangle: 'min-h-[270px] max-w-[336px] w-full mx-auto',
+  'mobile-banner': 'min-h-[80px] max-w-[320px] w-full mx-auto',
+};
+
+const unitDimensions: Record<Props['size'], string> = {
+  leaderboard: 'display:block;min-height:90px;width:100%;',
+  skyscraper: 'display:inline-block;width:160px;height:600px;',
+  rectangle: 'display:block;min-height:250px;width:100%;',
+  'mobile-banner': 'display:inline-block;width:320px;height:50px;',
+};
+---
+
+{
+  shouldRender && (
+    <aside
+      data-ad-placement={slotName}
+      aria-label="Advertisement"
+      style="contain: layout style;"
+      class={`no-print my-6 flex flex-col items-center justify-center rounded-xl border border-[#EAE5DC] bg-[#F7F4EE]/70 px-3 py-2 ${containerClasses[size]} ${className}`}
+    >
+      <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#9A948A] mb-1.5 select-none">
+        Advertisement
+      </span>
+      <ins
+        class="adsbygoogle daypress-lazy-ad"
+        style={unitDimensions[size]}
+        data-ad-client={SITE_CONFIG.adsenseClient}
+        data-ad-slot={resolvedSlotId}
+        data-ad-format={size === 'leaderboard' || size === 'rectangle' ? 'horizontal' : undefined}
+        data-full-width-responsive={size === 'leaderboard' || size === 'rectangle' ? 'true' : undefined}
+      />
+    </aside>
+  )
+}

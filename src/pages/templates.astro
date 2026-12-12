@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import { TemplatesCatalog } from '../components/templates/TemplatesCatalog';
+---
+
+<BaseLayout
+  title="Calendar Template Gallery — 22 Free Editable Printable & Photo Templates | Daypress"
+  description="Browse 22 original editable calendar templates across 14 categories: Minimalist, Modern, Family & Travel Photo, Nature, Business, Academic, Kids, Floral, Dark Premium, Birthday, Holiday, Desk, and Wall."
+  canonicalPath="/templates"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <div class="max-w-3xl space-y-3 mb-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Template Ecosystem · 22 Original Editable Designs · 14 Categories
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[56px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Choose a calendar <span class="italic">template</span> and make it yours.
+      </h1>
+      <p class="text-base text-[#57534E] leading-relaxed">
+        Every template is a real, multi-layer editable studio design — never a flattened image.
+        Filter by category, try your own photograph live, save favorites locally, and launch
+        straight into the Design Studio for crisp A4, A3, Letter, or Legal PDF &amp; PNG export.
+      </p>
+    </div>
+
+    <TemplatesCatalog client:load />
+
+    <div class="mt-14">
+      <AdSlot slotName="templates-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>

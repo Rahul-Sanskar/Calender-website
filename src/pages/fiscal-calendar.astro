@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedToolsGrid from '../components/seo/RelatedToolsGrid.astro';
+import { FiscalCalendarTool } from '../components/tools/FiscalCalendarTool';
+---
+
+<BaseLayout
+  title="Free Printable Fiscal Year Calendar — US, UK, India, Australia & Corporate | Daypress"
+  description="Generate printable quarterly fiscal calendars (Q1–Q4) with exact business weekday counts. Supports US Federal (Oct–Sep), UK/India/Canada (Apr–Mar), Australia (Jul–Jun), and Retail cycles."
+  canonicalPath="/fiscal-calendar/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Printable Calendar', href: '/printable-calendar/' },
+        { label: 'Fiscal Calendar' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-2.5 mb-8 no-print">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1E466E]">
+        International Accounting Cycles · Q1–Q4 Breakdown
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        International <span class="italic">Fiscal Year</span> Calendar.
+      </h1>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Switch instantaneously between US Federal (Oct–Sep), UK/India/Canada (Apr–Mar), Australia
+        (Jul–Jun), Retail (Feb–Jan), and standard corporate fiscal years — complete with quarterly
+        working-day counts and one-click vector PDF export.
+      </p>
+    </div>
+
+    <FiscalCalendarTool client:load />
+
+    <div class="mt-10">
+      <AdSlot slotName="fiscal-calendar-mid" size="leaderboard" />
+    </div>
+
+    <RelatedToolsGrid
+      links={[
+        {
+          href: '/excel-calendar',
+          eyebrow: 'Spreadsheets',
+          title: 'Excel (.xlsx) Calendars',
+          description: 'Export 12 formatted monthly tabs for financial models and schedules.',
+        },
+        {
+          href: '/staff-schedule',
+          eyebrow: 'Operations',
+          title: 'Staff Shift Schedule Maker',
+          description: 'Calculate weekly team coverage hours and overtime automatically.',
+        },
+        {
+          href: '/studio?template=boardroom-annual-blueprint',
+          eyebrow: 'A3 Blueprint',
+          title: 'Boardroom Annual Poster',
+          description: 'Customize a large-format A3 roadmap poster in the Design Studio.',
+        },
+        {
+          href: '/holiday-calendar/',
+          eyebrow: 'Bank Holidays',
+          title: 'Global Holiday Calendars',
+          description: 'Check national public and bank holidays across 8 major markets.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

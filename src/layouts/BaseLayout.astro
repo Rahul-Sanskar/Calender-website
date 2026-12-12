@@ -1,0 +1,502 @@
+---
+import '../styles/global.css';
+import { isAdSenseConfigured, SITE_CONFIG } from '../lib/config/siteConfig';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  headerVariant?: 'cinematic' | 'light' | 'darkroom';
+  lang?: 'en' | 'es';
+  noindex?: boolean;
+  disableAds?: boolean;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  headerVariant = 'light',
+  lang = 'en',
+  noindex = false,
+  disableAds = false,
+  structuredData,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const siteOrigin = (Astro.site?.toString() ?? SITE_CONFIG.siteUrl).replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+
+const isDarkHeader = headerVariant === 'cinematic' || headerVariant === 'darkroom';
+const enableAdSenseOnPage = !disableAds && isAdSenseConfigured();
+
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+
+const navLinks = [
+  { href: '/calendar', label: lang === 'es' ? 'Mensual' : 'Monthly' },
+  { href: '/printable-calendar/', label: lang === 'es' ? 'Imprimibles' : 'Printable' },
+  { href: '/studio', label: lang === 'es' ? 'Estudio Pro' : 'Design Studio' },
+  { href: '/templates', label: lang === 'es' ? 'Plantillas' : 'Templates' },
+  { href: '/custom-planner/', label: lang === 'es' ? 'Planificadores' : 'Planners' },
+  { href: '/holiday-calendar/', label: lang === 'es' ? 'Festivos' : 'Holidays' },
+];
+
+const isActive = (href: string) => {
+  const normHref = href.replace(/\/$/, '') || '/';
+  const normCurr = currentPath.replace(/\/$/, '') || '/';
+  return normCurr === normHref || (normHref !== '/' && normCurr.startsWith(`${normHref}/`));
+};
+
+const yearNow = 2026;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <!-- Search Console & Webmaster Verification (rendered only when configured via env) -->
+    {
+      SITE_CONFIG.googleSiteVerification && (
+        <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
+      )
+    }
+    {
+      SITE_CONFIG.bingSiteVerification && (
+        <meta name="msvalidate.01" content={SITE_CONFIG.bingSiteVerification} />
+      )
+    }
+
+    <!-- Hreflang alternates -->
+    <link rel="alternate" hreflang="en" href={`${siteOrigin}/`} />
+    <link rel="alternate" hreflang="es" href={`${siteOrigin}/es/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/`} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Daypress" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content={isDarkHeader ? '#111110' : '#FAF8F4'} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Non-render-blocking editorial fonts (eliminates CSS render-blocking on LCP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href={fontsHref}
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href={fontsHref} />
+    </noscript>
+
+    {
+      structuredData && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
+  </head>
+  <body
+    class:list={[
+      'min-h-screen flex flex-col antialiased',
+      headerVariant === 'darkroom'
+        ? 'bg-[#111110] text-[#F5F2EC]'
+        : 'bg-[#FAF8F4] text-[#141413]',
+    ]}
+  >
+    <!-- Keyboard Skip Link (WCAG 2.4.1) -->
+    <a
+      href="#main-content"
+      class="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#C83E2B] focus:text-[#FAF8F4] focus:text-xs focus:font-semibold focus:shadow-lg"
+    >
+      {lang === 'es' ? 'Ir al contenido principal' : 'Skip to main content'}
+    </a>
+
+    <!-- Primary Navigation -->
+    <header
+      id="site-header"
+      data-variant={headerVariant}
+      class:list={[
+        'no-print sticky top-0 z-50 transition-colors duration-300 border-b',
+        headerVariant === 'cinematic'
+          ? 'bg-[#111110]/92 backdrop-blur-md border-[#262420] text-[#FAF8F4]'
+          : headerVariant === 'darkroom'
+            ? 'bg-[#111110]/95 backdrop-blur-md border-[#262420] text-[#FAF8F4]'
+            : 'bg-[#FAF8F4]/92 backdrop-blur-md border-[#E4DFD5] text-[#141413]',
+      ]}
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href={lang === 'es' ? '/es' : '/'} class="inline-flex items-center gap-2.5 group rounded-lg">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0 transition-transform duration-300 group-hover:-rotate-3"
+          >
+            <rect
+              x="2"
+              y="4"
+              width="32"
+              height="29"
+              rx="4"
+              fill={isDarkHeader ? '#FAF8F4' : '#141413'}
+            />
+            <rect
+              x="5"
+              y="7"
+              width="26"
+              height="23"
+              rx="2"
+              fill={isDarkHeader ? '#141413' : '#FAF8F4'}
+            />
+            <rect x="5" y="7" width="26" height="5.5" rx="1.5" fill="#C83E2B" />
+            <rect x="10.5" y="2" width="2.4" height="6" rx="1.2" fill={isDarkHeader ? '#FAF8F4' : '#141413'} />
+            <rect x="23.1" y="2" width="2.4" height="6" rx="1.2" fill={isDarkHeader ? '#FAF8F4' : '#141413'} />
+            <rect x="9.5" y="16" width="4.5" height="3.2" rx="0.6" fill={isDarkHeader ? '#FAF8F4' : '#141413'} />
+            <rect x="15.75" y="16" width="4.5" height="3.2" rx="0.6" fill={isDarkHeader ? '#FAF8F4' : '#141413'} opacity="0.28" />
+            <rect x="22" y="16" width="4.5" height="3.2" rx="0.6" fill={isDarkHeader ? '#FAF8F4' : '#141413'} opacity="0.28" />
+            <rect x="9.5" y="21.5" width="4.5" height="3.2" rx="0.6" fill={isDarkHeader ? '#FAF8F4' : '#141413'} opacity="0.28" />
+            <rect x="15.75" y="21.5" width="4.5" height="3.2" rx="0.6" fill="#C83E2B" />
+          </svg>
+          <span class="flex flex-col leading-none">
+            <span class="font-serif text-[24px] tracking-[-0.02em]">Daypress</span>
+            <span
+              class:list={[
+                'font-mono text-[9px] uppercase tracking-[0.22em] mt-0.5',
+                isDarkHeader ? 'text-[#9D978C]' : 'text-[#78716C]',
+              ]}
+            >
+              Print Studio
+            </span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          {
+            navLinks.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'px-3.5 py-2 rounded-full text-[13.5px] font-medium transition-colors',
+                  isActive(item.href)
+                    ? isDarkHeader
+                      ? 'bg-[#252320] text-[#FAF8F4]'
+                      : 'bg-[#EBE6DC] text-[#141413]'
+                    : isDarkHeader
+                      ? 'text-[#B8B2A7] hover:text-[#FAF8F4] hover:bg-white/5'
+                      : 'text-[#57534E] hover:text-[#141413] hover:bg-[#EFECE4]',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href={lang === 'es' ? '/' : '/es'}
+            class:list={[
+              'hidden lg:inline-flex items-center px-2.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-colors',
+              isDarkHeader
+                ? 'border-[#2E2C28] text-[#B8B2A7] hover:text-[#FAF8F4] hover:border-[#49453E]'
+                : 'border-[#DDD7CC] text-[#57534E] hover:text-[#141413] hover:border-[#B8B0A2]',
+            ]}
+            title={lang === 'es' ? 'Switch to English' : 'Ver en Español'}
+          >
+            {lang === 'es' ? 'EN' : 'ES'}
+          </a>
+          <a
+            href="/builder"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold bg-[#C83E2B] text-[#FAF8F4] hover:bg-[#A62F1F] transition-colors shadow-sm"
+          >
+            <span>{lang === 'es' ? 'Crear Calendario' : 'Create Calendar'}</span>
+          </a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu-panel"
+            class:list={[
+              'md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors',
+              isDarkHeader
+                ? 'border-[#2E2C28] text-[#FAF8F4] hover:bg-white/10'
+                : 'border-[#DDD7CC] text-[#141413] hover:bg-[#EFECE4]',
+            ]}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div
+        id="mobile-menu-panel"
+        class:list={[
+          'hidden md:hidden border-t px-4 py-4 space-y-1',
+          isDarkHeader
+            ? 'bg-[#141413] border-[#262420] text-[#FAF8F4]'
+            : 'bg-[#FAF8F4] border-[#E4DFD5] text-[#141413]',
+        ]}
+      >
+        {
+          navLinks.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'block px-3 py-2.5 rounded-lg text-sm font-medium',
+                isDarkHeader ? 'hover:bg-white/5' : 'hover:bg-[#EFECE4]',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <div class="pt-2 mt-2 border-t border-current/10 grid grid-cols-2 gap-2 text-xs">
+          <a href="/excel-calendar" class="px-3 py-2 rounded-lg opacity-80 hover:opacity-100">Excel (.xlsx)</a>
+          <a href="/staff-schedule" class="px-3 py-2 rounded-lg opacity-80 hover:opacity-100">Staff Schedule</a>
+          <a href={`/calendar/${yearNow}/`} class="px-3 py-2 rounded-lg opacity-80 hover:opacity-100">{yearNow} Yearly</a>
+          <a href="/guides/how-to-print-calendars/" class="px-3 py-2 rounded-lg opacity-80 hover:opacity-100">Printing Guide</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer
+      class:list={[
+        'no-print border-t',
+        headerVariant === 'darkroom'
+          ? 'bg-[#0D0D0C] border-[#22201D] text-[#A6A095]'
+          : 'bg-[#141413] border-[#252320] text-[#A6A095]',
+      ]}
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#252320]">
+          <!-- Brand Column -->
+          <div class="lg:col-span-4 space-y-4">
+            <a href="/" class="inline-flex items-center gap-2.5">
+              <span class="font-serif text-[28px] text-[#FAF8F4] tracking-[-0.02em]">Daypress</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C83E2B] border border-[#C83E2B]/40 px-2 py-0.5 rounded-full">
+                Free Utility
+              </span>
+            </a>
+            <p class="text-sm leading-relaxed text-[#A6A095] max-w-sm">
+              An original editorial calendar print studio and free global planning platform. Generate vector PDFs, Excel workbooks, and 300-DPI photo calendars — 100% locally in your browser with zero uploads.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1 font-mono text-[11px] text-[#8C867C]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2F5241]"></span>
+                Zero Account Required
+              </span>
+              <span>·</span>
+              <a href="/guides/how-to-print-calendars/" class="hover:text-[#FAF8F4] transition-colors">
+                Print Guide
+              </a>
+            </div>
+          </div>
+
+          <!-- Studios & Generators -->
+          <div class="lg:col-span-2 space-y-3">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FAF8F4]">
+              Create
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/studio" class="hover:text-[#FAF8F4] transition-colors">Calendar Design Studio</a></li>
+              <li><a href="/printable-calendar/" class="hover:text-[#FAF8F4] transition-colors">Printable Calendars</a></li>
+              <li><a href="/photo-calendar/" class="hover:text-[#FAF8F4] transition-colors">Photo Calendars</a></li>
+              <li><a href="/blank-calendar/" class="hover:text-[#FAF8F4] transition-colors">Blank Calendars</a></li>
+              <li><a href="/templates" class="hover:text-[#FAF8F4] transition-colors">22 Template Gallery</a></li>
+              <li><a href="/excel-calendar" class="hover:text-[#FAF8F4] transition-colors">Excel (.xlsx) Calendars</a></li>
+            </ul>
+          </div>
+
+          <!-- Popular Years & SEO Hubs -->
+          <div class="lg:col-span-3 space-y-3">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FAF8F4]">
+              Years &amp; Planners
+            </h3>
+            <ul class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm">
+              <li><a href="/calendar/2026/" class="hover:text-[#FAF8F4] transition-colors">2026 Calendar</a></li>
+              <li><a href="/calendar/2027/" class="hover:text-[#FAF8F4] transition-colors">2027 Calendar</a></li>
+              <li><a href="/calendar/2028/" class="hover:text-[#FAF8F4] transition-colors">2028 Calendar</a></li>
+              <li><a href="/calendar/2027/january/" class="hover:text-[#FAF8F4] transition-colors">January 2027</a></li>
+              <li><a href="/weekly-planner/" class="hover:text-[#FAF8F4] transition-colors">Weekly Planner</a></li>
+              <li><a href="/habit-tracker/" class="hover:text-[#FAF8F4] transition-colors">Habit Tracker</a></li>
+              <li><a href="/birthday-calendar/" class="hover:text-[#FAF8F4] transition-colors">Birthday Calendar</a></li>
+              <li><a href="/academic-calendar/" class="hover:text-[#FAF8F4] transition-colors">Academic Calendar</a></li>
+              <li><a href="/fiscal-calendar/" class="hover:text-[#FAF8F4] transition-colors">Fiscal Calendar</a></li>
+              <li><a href="/custom-planner/" class="hover:text-[#FAF8F4] transition-colors">All Planners</a></li>
+            </ul>
+          </div>
+
+          <!-- International Holiday Calendars -->
+          <div class="lg:col-span-3 space-y-3">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FAF8F4]">
+              International &amp; Holidays
+            </h3>
+            <ul class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm">
+              <li><a href="/holiday-calendar/us/" class="hover:text-[#FAF8F4] transition-colors">US Holidays</a></li>
+              <li><a href="/holiday-calendar/uk/" class="hover:text-[#FAF8F4] transition-colors">UK Holidays</a></li>
+              <li><a href="/holiday-calendar/ca/" class="hover:text-[#FAF8F4] transition-colors">Canada Holidays</a></li>
+              <li><a href="/holiday-calendar/au/" class="hover:text-[#FAF8F4] transition-colors">Australia Holidays</a></li>
+              <li><a href="/holiday-calendar/in/" class="hover:text-[#FAF8F4] transition-colors">India Holidays</a></li>
+              <li><a href="/holiday-calendar/" class="hover:text-[#FAF8F4] transition-colors">All Countries</a></li>
+              <li><a href="/staff-schedule" class="hover:text-[#FAF8F4] transition-colors">Staff Schedule</a></li>
+              <li><a href="/es" class="hover:text-[#FAF8F4] transition-colors">Español</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#78716C]">
+          <p>&copy; {yearNow} Daypress Print Studio. Crafted for effortless printing worldwide.</p>
+          <div class="flex items-center gap-5">
+            <span>Letter · A4 · A3 · Legal · 11×17 · Poster</span>
+            <span>100% Client-Side Privacy</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightweight Mobile Drawer Script (~320 bytes, zero deps, supports Escape key) -->
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('mobile-menu-toggle');
+        var panel = document.getElementById('mobile-menu-panel');
+        if (btn && panel) {
+          btn.addEventListener('click', function () {
+            var isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !isHidden);
+            btn.setAttribute('aria-expanded', String(isHidden));
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+              panel.classList.add('hidden');
+              btn.setAttribute('aria-expanded', 'false');
+              btn.focus();
+            }
+          });
+        }
+      })();
+    </script>
+
+    <!-- Deferred Google AdSense Loader (emitted ONLY when PUBLIC_ADSENSE_CLIENT is configured & page allows ads) -->
+    {
+      enableAdSenseOnPage && (
+        <script
+          is:inline
+          define:vars={{ adsenseClient: SITE_CONFIG.adsenseClient }}
+        >
+          (function () {
+            var loaded = false;
+            function bootAds() {
+              if (loaded) return;
+              loaded = true;
+              var slots = document.querySelectorAll('ins.daypress-lazy-ad');
+              if (!slots.length) return;
+              var s = document.createElement('script');
+              s.async = true;
+              s.crossOrigin = 'anonymous';
+              s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(adsenseClient);
+              document.head.appendChild(s);
+
+              function pushUnit(el) {
+                if (el.dataset.adInit) return;
+                el.dataset.adInit = '1';
+                try {
+                  (window.adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (_) {}
+              }
+
+              if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                  entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                      pushUnit(entry.target);
+                      io.unobserve(entry.target);
+                    }
+                  });
+                }, { rootMargin: '250px 0px' });
+                slots.forEach(function (el) { io.observe(el); });
+              } else {
+                slots.forEach(pushUnit);
+              }
+            }
+
+            window.addEventListener('load', function () {
+              if ('requestIdleCallback' in window) {
+                window.requestIdleCallback(bootAds, { timeout: 2200 });
+              } else {
+                setTimeout(bootAds, 600);
+              }
+            });
+          })();
+        </script>
+      )
+    }
+
+    <!-- Deferred Analytics (emitted ONLY when PUBLIC_GA4_MEASUREMENT_ID or PUBLIC_PLAUSIBLE_DOMAIN is set) -->
+    {
+      SITE_CONFIG.ga4MeasurementId && (
+        <script
+          is:inline
+          define:vars={{ ga4Id: SITE_CONFIG.ga4MeasurementId }}
+        >
+          window.addEventListener('load', function () {
+            var run = function () {
+              var s = document.createElement('script');
+              s.async = true;
+              s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+              document.head.appendChild(s);
+              window.dataLayer = window.dataLayer || [];
+              function gtag() { window.dataLayer.push(arguments); }
+              gtag('js', new Date());
+              gtag('config', ga4Id, { anonymize_ip: true });
+            };
+            if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 2500 });
+            else setTimeout(run, 800);
+          });
+        </script>
+      )
+    }
+    {
+      SITE_CONFIG.plausibleDomain && (
+        <script
+          defer
+          data-domain={SITE_CONFIG.plausibleDomain}
+          src="https://plausible.io/js/script.js"
+        />
+      )
+    }
+  </body>
+</html>

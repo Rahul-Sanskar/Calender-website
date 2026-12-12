@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+
+const planners = [
+  {
+    href: '/studio',
+    eyebrow: 'Full Graphic Editor',
+    title: 'Calendar Design Studio',
+    badge: 'Flagship',
+    desc: 'Drag, resize, crop personal photos, add text, decorative frames, birthdays, and export 300-DPI A4, A3, Letter, or Legal PDF & PNG.',
+  },
+  {
+    href: '/weekly-planner/',
+    eyebrow: '7-Day Schedule',
+    title: 'Printable Weekly Planner',
+    badge: 'Popular',
+    desc: 'Type daily priorities and top weekly goals across 7 columns with ISO week numbers and instant PDF export.',
+  },
+  {
+    href: '/habit-tracker/',
+    eyebrow: 'Daily Routines',
+    title: 'Monthly Habit Tracker',
+    badge: 'Free PDF',
+    desc: 'Calibrated to the exact days and weekdays of any month, with live completion tracking or blank pen-and-paper printing.',
+  },
+  {
+    href: '/birthday-calendar/',
+    eyebrow: 'Perpetual Keepsake',
+    title: 'Birthday & Anniversary Calendar',
+    desc: 'Track family milestones across all 12 months with automatic age calculations and clean printouts.',
+  },
+  {
+    href: '/academic-calendar/',
+    eyebrow: 'School & University',
+    title: 'Academic Year Calendar',
+    desc: 'August or September start with Monday weeks, ISO week numbers, and lined notes column.',
+  },
+  {
+    href: '/fiscal-calendar/',
+    eyebrow: 'Finance & Accounting',
+    title: 'Fiscal Year Calendar',
+    desc: 'Q1–Q4 breakdowns and working-day counts for US Federal, UK/India Apr–Mar, and Australia Jul–Jun cycles.',
+  },
+  {
+    href: '/blank-calendar/',
+    eyebrow: 'Ink-Saving Grid',
+    title: 'Blank Printable Calendar',
+    desc: 'Minimalist empty calendar grids with zero distractions and generous handwriting boxes.',
+  },
+  {
+    href: '/staff-schedule',
+    eyebrow: 'Team Operations',
+    title: 'Staff Shift Schedule Maker',
+    desc: 'Natural shift entry (9am-5pm) with automatic daily staffing hours, weekly totals, and overtime alerts.',
+  },
+  {
+    href: '/excel-calendar',
+    eyebrow: 'Spreadsheets',
+    title: 'Excel (.xlsx) Calendar Generator',
+    desc: 'Generate clean 12-sheet Excel workbooks formatted for Letter, A4, Legal, and Ledger printing.',
+  },
+];
+---
+
+<BaseLayout
+  title="Free Custom Printable Planners — Weekly, Habit, Birthday, Academic & Fiscal | Daypress"
+  description="Explore Daypress’s complete suite of free custom printable planners: weekly schedules, habit trackers, birthday calendars, academic years, fiscal cycles, Excel sheets, and our graphic Design Studio."
+  canonicalPath="/custom-planner/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Custom Printable Planners' },
+      ]}
+    />
+
+    <div class="max-w-3xl space-y-3 mb-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
+        Complete Free Planning Suite · Zero Accounts
+      </p>
+      <h1 class="font-serif text-[42px] sm:text-[56px] leading-[1.03] tracking-[-0.02em] text-[#141413]">
+        Custom <span class="italic">printable planners</span> for every rhythm of the year.
+      </h1>
+      <p class="text-base text-[#57534E] leading-relaxed">
+        Every tool below runs privately inside your browser with exact Gregorian date calculations,
+        international paper formats (US Letter, ISO A4, A3, Legal), and instant vector PDF or print
+        output.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        planners.map((item) => (
+          <a
+            href={item.href}
+            class="group bg-white rounded-2xl border border-[#E4DFD5] hover:border-[#141413] p-6 flex flex-col justify-between gap-5 transition-all hover:shadow-lg hover:shadow-black/[0.04]"
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C83E2B]">
+                  {item.eyebrow}
+                </span>
+                {item.badge && (
+                  <span class="font-mono text-[9.5px] uppercase px-2 py-0.5 rounded-full bg-[#141413] text-[#FAF8F4]">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+              <h2 class="font-serif text-[26px] leading-tight text-[#141413] group-hover:text-[#C83E2B] transition-colors">
+                {item.title}
+              </h2>
+              <p class="text-sm leading-relaxed text-[#57534E]">{item.desc}</p>
+            </div>
+            <span class="font-mono text-xs text-[#141413] group-hover:text-[#C83E2B]">
+              Launch Planner →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-12">
+      <AdSlot slotName="custom-planner-bottom" size="leaderboard" />
+    </div>
+  </div>
+</BaseLayout>
