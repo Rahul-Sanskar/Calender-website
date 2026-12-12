@@ -143,8 +143,8 @@ const yearNow = 2026;
             : 'bg-[#FAF8F4]/92 backdrop-blur-md border-[#E4DFD5] text-[#141413]',
       ]}
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href={lang === 'es' ? '/es' : '/'} class="inline-flex items-center gap-2.5 group rounded-lg">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <a href={lang === 'es' ? '/es' : '/'} class="inline-flex items-center gap-2 sm:gap-2.5 group rounded-lg min-w-0 shrink-0">
           <svg
             width="30"
             height="30"
@@ -179,10 +179,10 @@ const yearNow = 2026;
             <rect x="15.75" y="21.5" width="4.5" height="3.2" rx="0.6" fill="#C83E2B" />
           </svg>
           <span class="flex flex-col leading-none">
-            <span class="font-serif text-[24px] tracking-[-0.02em]">Daypress</span>
+            <span class="font-serif text-[21px] sm:text-[24px] tracking-[-0.02em]">Daypress</span>
             <span
               class:list={[
-                'font-mono text-[9px] uppercase tracking-[0.22em] mt-0.5',
+                'hidden sm:block font-mono text-[9px] uppercase tracking-[0.22em] mt-0.5',
                 isDarkHeader ? 'text-[#9D978C]' : 'text-[#78716C]',
               ]}
             >
@@ -230,7 +230,7 @@ const yearNow = 2026;
           </a>
           <a
             href="/builder"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold bg-[#C83E2B] text-[#FAF8F4] hover:bg-[#A62F1F] transition-colors shadow-sm"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-[#C83E2B] text-[#FAF8F4] hover:bg-[#A62F1F] transition-colors shadow-sm whitespace-nowrap"
           >
             <span>{lang === 'es' ? 'Crear Calendario' : 'Create Calendar'}</span>
           </a>

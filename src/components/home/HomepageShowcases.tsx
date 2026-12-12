@@ -156,7 +156,7 @@ export const PhotoStudioShowcase: React.FC = () => {
   const themeSpec = PHOTO_THEMES.find((t) => t.id === selectedTheme) ?? PHOTO_THEMES[0];
 
   return (
-    <section className="bg-[#FAF8F4] py-20 lg:py-28 border-t border-[#E4DFD5] overflow-hidden">
+    <section className="bg-[#FAF8F4] py-14 sm:py-20 lg:py-28 border-t border-[#E4DFD5] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Darkroom Preview Stage with Scrubbed Lift & Inner Photo Parallax */}
@@ -185,6 +185,8 @@ export const PhotoStudioShowcase: React.FC = () => {
                               data-photo-parallax
                               src={imgUrl}
                               alt={artwork.name}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover will-change-transform"
                             />
                           </div>
@@ -207,6 +209,8 @@ export const PhotoStudioShowcase: React.FC = () => {
                             data-photo-parallax
                             src={imgUrl}
                             alt={artwork.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover will-change-transform"
                           />
                           <div className="absolute bottom-2.5 left-4 right-4 flex items-end justify-between text-[#FAF8F4]">
@@ -239,6 +243,8 @@ export const PhotoStudioShowcase: React.FC = () => {
                             data-photo-parallax
                             src={imgUrl}
                             alt={artwork.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover will-change-transform"
                           />
                         </div>
@@ -456,7 +462,7 @@ export const TemplateGallerySection: React.FC = () => {
   };
 
   return (
-    <section id="templates" className="bg-[#F4F0E8] py-20 lg:py-28 border-t border-[#E4DFD5]">
+    <section id="templates" className="bg-[#F4F0E8] py-14 sm:py-20 lg:py-28 border-t border-[#E4DFD5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           data-reveal-group
@@ -631,7 +637,7 @@ export const LiveFeatureShowcase: React.FC = () => {
   const sheetTransitionKey = `${config.weekStartsOn}-${config.includeNotes}-${config.shadeWeekends}-${config.showGridLines}-${config.showWeekNumbers}-${config.accent}-${config.locale}`;
 
   return (
-    <section className="bg-[#FAF8F4] py-20 lg:py-28 border-t border-[#E4DFD5] overflow-hidden">
+    <section className="bg-[#FAF8F4] py-14 sm:py-20 lg:py-28 border-t border-[#E4DFD5] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Interactive Controls Column */}
@@ -816,7 +822,7 @@ export const PaperSizesShowcase: React.FC = () => {
     <div className="bg-[#F4F0E8] py-4 sm:py-6">
       <section
         data-dark-band
-        className="bg-[#141413] text-[#FAF8F4] py-20 lg:py-28 border-y border-[#252320] overflow-hidden will-change-transform"
+        className="bg-[#141413] text-[#FAF8F4] py-14 sm:py-20 lg:py-28 border-y border-[#252320] overflow-hidden will-change-transform"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
@@ -980,7 +986,7 @@ export const AdditionalToolsSection: React.FC = () => {
   ];
 
   return (
-    <section className="bg-[#FAF8F4] py-20 lg:py-28 border-t border-[#E4DFD5]">
+    <section className="bg-[#FAF8F4] py-14 sm:py-20 lg:py-28 border-t border-[#E4DFD5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal-group className="max-w-2xl space-y-3 mb-12">
           <p
@@ -1064,7 +1070,7 @@ export const FaqSection: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-[#F4F0E8] py-20 lg:py-24 border-t border-[#E4DFD5]">
+    <section id="faq" className="bg-[#F4F0E8] py-14 sm:py-20 lg:py-24 border-t border-[#E4DFD5]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal-group className="text-center space-y-3 mb-12">
           <p

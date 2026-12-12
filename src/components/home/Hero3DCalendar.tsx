@@ -88,23 +88,23 @@ export const Hero3DCalendar: React.FC = () => {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-6 space-y-7">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#2C2A26] bg-[#191817] text-xs text-[#C7C1B6]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C83E2B]" />
-              <span className="font-mono uppercase tracking-[0.16em] text-[10.5px]">
+          <div className="lg:col-span-6 space-y-6 sm:space-y-7">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#2C2A26] bg-[#191817] text-xs text-[#C7C1B6] max-w-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C83E2B] shrink-0" />
+              <span className="font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[9.5px] sm:text-[10.5px] truncate">
                 Free Vector PDF · 300-DPI Photo Studio · Zero Sign-Up
               </span>
             </div>
 
-            <h1 className="font-serif text-[46px] sm:text-[60px] lg:text-[68px] leading-[1.01] tracking-[-0.025em] text-[#FAF8F4]">
+            <h1 className="font-serif text-[38px] sm:text-[58px] lg:text-[68px] leading-[1.02] tracking-[-0.025em] text-[#FAF8F4]">
               Printable calendars,{' '}
               <span className="italic text-[#E8DFD1]">elevated</span> to archival print.
             </h1>
 
-            <p className="text-[16.5px] sm:text-[18px] leading-[1.65] text-[#B8B2A7] max-w-xl font-normal">
+            <p className="text-[15px] sm:text-[18px] leading-[1.65] text-[#B8B2A7] max-w-xl font-normal">
               Design precision-grid monthly, annual, and custom photo calendars directly in your
               browser. Print cleanly on any paper size from Letter and A4 to studio wall posters —
               completely free, private, and instant.
@@ -128,7 +128,7 @@ export const Hero3DCalendar: React.FC = () => {
             </div>
 
             {/* Quick Studio Shortcuts */}
-            <div className="pt-5 border-t border-[#252320] grid grid-cols-3 gap-4 max-w-lg">
+            <div className="pt-5 border-t border-[#252320] grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 max-w-lg">
               <a href="/photo-calendar" className="group space-y-1">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#A6A095] group-hover:text-[#FAF8F4] transition-colors">
                   <Camera className="w-3.5 h-3.5 text-[#C83E2B]" />
@@ -222,7 +222,7 @@ export const Hero3DCalendar: React.FC = () => {
                     }}
                   />
 
-                  <div className="relative z-20 p-5 sm:p-7 pt-8">
+                  <div className="relative z-20 p-3.5 sm:p-7 pt-7 sm:pt-8">
                     {/* Sheet Header */}
                     <div className="flex items-end justify-between pb-3.5 mb-3.5 border-b-[1.5px] border-[#141413]">
                       <div>
@@ -276,7 +276,7 @@ export const Hero3DCalendar: React.FC = () => {
                           return (
                             <div
                               key={cell.dateKey}
-                              className={`min-h-[50px] sm:min-h-[58px] p-1.5 border-r border-b border-[#DFD9CE] flex flex-col justify-between ${
+                              className={`min-h-[42px] sm:min-h-[58px] p-1 sm:p-1.5 border-r border-b border-[#DFD9CE] flex flex-col justify-between ${
                                 cell.isWeekend ? 'bg-[#F3EFE7]' : 'bg-white/80'
                               } ${isHighlighted ? 'ring-1 ring-inset ring-[#C83E2B] bg-[#FBF2EF]' : ''}`}
                             >

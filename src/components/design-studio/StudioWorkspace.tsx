@@ -169,6 +169,14 @@ const StudioWorkspace: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, [fitZoomToViewport]);
 
+  // Re-fit canvas cleanly whenever mobile/tablet user switches back to the canvas panel
+  useEffect(() => {
+    if (mobilePanel === 'canvas') {
+      const id = window.requestAnimationFrame(() => fitZoomToViewport());
+      return () => window.cancelAnimationFrame(id);
+    }
+  }, [mobilePanel, fitZoomToViewport]);
+
   // History-aware document mutation
   const commitDoc = useCallback((updater: (prev: StudioDocument) => StudioDocument) => {
     setDoc((prev) => {
@@ -754,7 +762,7 @@ const StudioWorkspace: React.FC = () => {
             aria-label="Document name"
             value={doc.name}
             onChange={(e) => setDoc((prev) => ({ ...prev, name: e.target.value }))}
-            className="bg-transparent hover:bg-[#1E1D1B] focus:bg-[#1E1D1B] border border-transparent focus:border-[#C83E2B] rounded-lg px-2.5 py-1 text-xs sm:text-sm font-medium text-[#FAF8F4] focus:outline-none w-36 sm:w-56 truncate"
+            className="bg-transparent hover:bg-[#1E1D1B] focus:bg-[#1E1D1B] border border-transparent focus:border-[#C83E2B] rounded-lg px-2 sm:px-2.5 py-1 text-xs sm:text-sm font-medium text-[#FAF8F4] focus:outline-none w-28 sm:w-56 truncate"
           />
 
           <span className="hidden xl:inline-flex items-center gap-1 font-mono text-[10px] text-[#8C867C]">

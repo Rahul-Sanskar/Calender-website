@@ -62,14 +62,17 @@ export function createMonthlyPageTexture(params: {
   sampleNotes?: Record<number, string>;
 }): THREE.CanvasTexture {
   const { year, month, accentHex = '#C83E2B', editionLabel, sampleNotes = {} } = params;
-  const w = 1024;
-  const h = 1280;
+  const w = 768;
+  const h = 960;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d')!;
+  ctx.scale(0.75, 0.75);
 
-  drawCottonPaperBackdrop(ctx, w, h);
+  const logicalW = 1024;
+  const logicalH = 1280;
+  drawCottonPaperBackdrop(ctx, logicalW, logicalH);
 
   const matrix = buildMonthMatrix(year, month, 'sunday', 'en', '2026-12-11');
   const holidays = getHolidayMapForYear(year, 'US');
@@ -96,17 +99,17 @@ export function createMonthlyPageTexture(params: {
   ctx.font = '500 32px "JetBrains Mono", monospace';
   const yrStr = String(year);
   const yrW = ctx.measureText(yrStr).width;
-  ctx.fillText(yrStr, w - padX - yrW, topY + 90);
+  ctx.fillText(yrStr, logicalW - padX - yrW, topY + 90);
 
   // Crisp letterpress rule
   ctx.fillStyle = '#141413';
-  ctx.fillRect(padX, topY + 122, w - padX * 2, 3);
+  ctx.fillRect(padX, topY + 122, logicalW - padX * 2, 3);
   ctx.fillStyle = accentHex;
-  ctx.fillRect(padX, topY + 122, (w - padX * 2) * 0.24, 3);
+  ctx.fillRect(padX, topY + 122, (logicalW - padX * 2) * 0.24, 3);
 
   // Weekday headers
   const gridLeft = padX;
-  const gridW = w - padX * 2;
+  const gridW = logicalW - padX * 2;
   const colW = gridW / 7;
   const dowY = topY + 168;
 
@@ -118,7 +121,7 @@ export function createMonthlyPageTexture(params: {
 
   // Calendar grid cells
   const gridTop = dowY + 20;
-  const gridBottom = h - 98;
+  const gridBottom = logicalH - 98;
   const rows = matrix.weeks.length;
   const rowH = (gridBottom - gridTop) / rows;
 
@@ -176,14 +179,14 @@ export function createMonthlyPageTexture(params: {
   // Folio footer
   ctx.fillStyle = '#8C867C';
   ctx.font = '500 16px "JetBrains Mono", monospace';
-  ctx.fillText('US LETTER · 8.5 × 11 IN · VECTOR PRINT', padX, h - 46);
+  ctx.fillText('US LETTER · 8.5 × 11 IN · VECTOR PRINT', padX, logicalH - 46);
   const brand = 'DAYPRESS.APP';
   const bw = ctx.measureText(brand).width;
-  ctx.fillText(brand, w - padX - bw, h - 46);
+  ctx.fillText(brand, logicalW - padX - bw, logicalH - 46);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = 4;
   return tex;
 }
 

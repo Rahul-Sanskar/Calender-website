@@ -278,7 +278,7 @@ export const PhotoCalendarStudio: React.FC = () => {
             aria-label="Calendar project title"
             value={project.title}
             onChange={(e) => setProject((p) => ({ ...p, title: e.target.value }))}
-            className="bg-[#111110] border border-[#2E2C28] focus:border-[#C83E2B] rounded-xl px-3.5 py-2 font-serif text-xl text-[#FAF8F4] focus:outline-none w-64 sm:w-72"
+            className="bg-[#111110] border border-[#2E2C28] focus:border-[#C83E2B] rounded-xl px-3.5 py-2 font-serif text-lg sm:text-xl text-[#FAF8F4] focus:outline-none w-full sm:w-72"
           />
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[#9E988D]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#5D9A7C]" />
@@ -551,7 +551,13 @@ export const PhotoCalendarStudio: React.FC = () => {
                       }`}
                     >
                       <div className="aspect-[4/3] bg-[#111110] overflow-hidden relative">
-                        <img src={thumb} alt={mName} className="w-full h-full object-cover" />
+                        <img
+                          src={thumb}
+                          alt={mName}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
                         {slot.imageDataUrl && (
                           <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#5D9A7C] ring-1 ring-black" />
                         )}

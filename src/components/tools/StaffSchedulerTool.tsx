@@ -174,20 +174,20 @@ export const StaffSchedulerTool: React.FC = () => {
     <div className="space-y-6">
       {/* Toolbar */}
       <div className="no-print bg-white rounded-2xl border border-[#E4DFD5] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
           <input
             type="text"
             value={state.title}
             onChange={(e) => updateState({ ...state, title: e.target.value })}
             aria-label="Schedule title"
-            className="rounded-xl border border-[#DFD9CE] bg-[#FAF8F4] px-3 py-2 font-serif text-xl text-[#141413]"
+            className="w-full sm:w-auto rounded-xl border border-[#DFD9CE] bg-[#FAF8F4] px-3 py-2 font-serif text-lg sm:text-xl text-[#141413]"
           />
           <input
             type="text"
             value={state.weekLabel}
             onChange={(e) => updateState({ ...state, weekLabel: e.target.value })}
             aria-label="Week label"
-            className="rounded-xl border border-[#DFD9CE] bg-[#FAF8F4] px-3 py-2 font-mono text-xs text-[#57534E]"
+            className="w-full sm:w-auto rounded-xl border border-[#DFD9CE] bg-[#FAF8F4] px-3 py-2 font-mono text-xs text-[#57534E]"
           />
         </div>
 

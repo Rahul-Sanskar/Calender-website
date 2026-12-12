@@ -30,12 +30,12 @@ const MiniMonthGrid: React.FC<{
   );
   const accent = ACCENT_PALETTES[config.accent];
 
-  const borderColor =
+  const gridHex =
     config.gridColor === 'black'
-      ? 'border-[#1F1F1D]'
+      ? '#1F1F1D'
       : config.gridColor === 'subtle'
-        ? 'border-[#EBE6DD]'
-        : 'border-[#D8D2C7]';
+        ? '#EBE6DD'
+        : '#D8D2C7';
 
   return (
     <div className="flex flex-col h-full min-h-0">
@@ -69,32 +69,24 @@ const MiniMonthGrid: React.FC<{
       </div>
 
       <div
-        className={`grid grid-cols-7 flex-1 min-h-0 ${
-          config.showGridLines ? `border-t border-l ${borderColor}` : ''
-        }`}
+        className={`cal-mini-cells${ultraCompact ? ' is-ultra' : ''}${config.daySize === 'big' ? ' is-big' : ''}${config.showGridLines ? ' has-lines' : ''}`}
+        style={
+          {
+            '--grid-c': gridHex,
+            '--acc-c': accent.hex,
+          } as React.CSSProperties
+        }
       >
         {matrix.weeks.flatMap((wk) =>
           wk.days.map((cell) => {
-            const isHol = (holidays[cell.dateKey]?.length ?? 0) > 0;
+            const isHol = cell.inCurrentMonth && (holidays[cell.dateKey]?.length ?? 0) > 0;
+            const cls =
+              (config.shadeWeekends && cell.isWeekend ? 'we' : '') +
+              (isHol ? ' hol' : '');
             return (
-              <div
-                key={cell.dateKey}
-                className={`flex items-center justify-center tabular-nums leading-none ${
-                  config.showGridLines ? `border-r border-b ${borderColor}` : ''
-                } ${config.shadeWeekends && cell.isWeekend ? 'bg-[#F5F1E9]' : ''} ${
-                  ultraCompact ? 'text-[6px] py-[1px]' : 'text-[8px] py-[2px]'
-                }`}
-                style={{
-                  color: !cell.inCurrentMonth
-                    ? 'transparent'
-                    : isHol
-                      ? accent.hex
-                      : '#141413',
-                  fontWeight: isHol || config.daySize === 'big' ? 600 : 400,
-                }}
-              >
+              <span key={cell.dateKey} className={cls || undefined}>
                 {cell.inCurrentMonth ? cell.day : ''}
-              </div>
+              </span>
             );
           })
         )}

@@ -331,7 +331,7 @@ export const HabitTrackerTool: React.FC = () => {
           value={newHabit}
           onChange={(e) => setNewHabit(e.target.value)}
           placeholder="Add a new daily habit (e.g., Meditate 10 min, Guitar practice)..."
-          className="flex-1 min-w-[220px] rounded-xl border border-[#DFD9CE] bg-[#FAF8F4] px-3.5 py-2 text-xs text-[#141413]"
+          className="w-full sm:flex-1 sm:min-w-[220px] rounded-xl border border-[#DFD9CE] bg-[#FAF8F4] px-3.5 py-2 text-xs text-[#141413]"
         />
         <button
           type="submit"

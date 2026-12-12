@@ -171,16 +171,17 @@ const MiniCalendarGridVisual: React.FC<{ doc: StudioDocument; isLarge: boolean }
               >
                 {mName}
               </div>
-              <div className="grid grid-cols-7 gap-[1px] flex-1">
+              <div
+                className="tpl-dot-grid"
+                style={
+                  {
+                    '--dot-hi': calendar.accentColor,
+                    '--dot-bg': isDark ? 'rgba(245,242,236,0.22)' : 'rgba(20,20,19,0.16)',
+                  } as React.CSSProperties
+                }
+              >
                 {Array.from({ length: 28 }).map((_, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded-[0.5px]"
-                    style={{
-                      backgroundColor:
-                        idx === 13 ? calendar.accentColor : isDark ? 'rgba(245,242,236,0.22)' : 'rgba(20,20,19,0.16)',
-                    }}
-                  />
+                  <i key={idx} className={idx === 13 ? 'hi' : undefined} />
                 ))}
               </div>
             </div>
@@ -250,57 +251,33 @@ const MiniCalendarGridVisual: React.FC<{ doc: StudioDocument; isLarge: boolean }
               ))}
             </div>
             <div
-              className="flex-1 min-h-0 grid grid-cols-7"
-              style={{
-                gridTemplateRows: `repeat(${matrix.weeks.length}, minmax(0, 1fr))`,
-                borderTop: calendar.showGridLines ? `0.5px solid ${calendar.gridColor}` : undefined,
-                borderLeft: calendar.showGridLines ? `0.5px solid ${calendar.gridColor}` : undefined,
-              }}
+              className={`tpl-cal-cells${calendar.showGridLines ? ' has-lines' : ''}`}
+              style={
+                {
+                  gridTemplateRows: `repeat(${matrix.weeks.length}, minmax(0, 1fr))`,
+                  '--t-grid': calendar.gridColor,
+                  '--t-fs': isLarge ? '8.5px' : '5px',
+                  '--t-ink': calendar.textColor,
+                  '--t-acc': calendar.accentColor,
+                  '--t-we': isDark ? 'rgba(255,255,255,0.04)' : 'rgba(20,20,19,0.035)',
+                } as React.CSSProperties
+              }
             >
               {matrix.weeks.flatMap((wk) =>
                 wk.days.map((cell) => {
-                  const hasImp = doc.importantDates.some(
-                    (d) => d.month === cell.month && d.day === cell.day
-                  );
+                  const hasImp =
+                    cell.inCurrentMonth &&
+                    doc.importantDates.some(
+                      (d) => d.month === cell.month && d.day === cell.day
+                    );
+                  const cls =
+                    (calendar.shadeWeekends && cell.isWeekend && cell.inCurrentMonth ? 'we' : '') +
+                    (hasImp ? ' imp' : '');
                   return (
-                    <div
-                      key={cell.dateKey}
-                      className="flex flex-col justify-between p-[1.5px] overflow-hidden"
-                      style={{
-                        borderRight: calendar.showGridLines
-                          ? `0.5px solid ${calendar.gridColor}`
-                          : undefined,
-                        borderBottom: calendar.showGridLines
-                          ? `0.5px solid ${calendar.gridColor}`
-                          : undefined,
-                        backgroundColor:
-                          calendar.shadeWeekends && cell.isWeekend && cell.inCurrentMonth
-                            ? isDark
-                              ? 'rgba(255,255,255,0.04)'
-                              : 'rgba(20,20,19,0.035)'
-                            : 'transparent',
-                      }}
-                    >
-                      {cell.inCurrentMonth && (
-                        <span
-                          className="tabular-nums leading-none font-semibold"
-                          style={{
-                            fontSize: isLarge ? '8.5px' : '5px',
-                            color: hasImp ? calendar.accentColor : calendar.textColor,
-                          }}
-                        >
-                          {cell.day}
-                        </span>
-                      )}
-                      {isLarge && cell.inCurrentMonth && hasImp && (
-                        <span
-                          className="truncate leading-none font-medium"
-                          style={{ fontSize: '5.5px', color: calendar.accentColor }}
-                        >
-                          ★ Event
-                        </span>
-                      )}
-                    </div>
+                    <span key={cell.dateKey} className={cls || undefined}>
+                      {cell.inCurrentMonth ? cell.day : ''}
+                      {isLarge && hasImp && <em className="not-italic text-[5.5px]">★</em>}
+                    </span>
                   );
                 })
               )}
@@ -432,6 +409,7 @@ export const TemplateLiveCardPreview: React.FC<TemplateLiveCardPreviewProps> = (
                 src={layer.src}
                 alt={layer.name}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
                 style={{
                   filter: PHOTO_FILTERS[layer.filter]?.cssFilter ?? 'none',

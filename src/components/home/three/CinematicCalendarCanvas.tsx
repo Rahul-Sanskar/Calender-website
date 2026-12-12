@@ -482,7 +482,7 @@ const CalendarStudioScene: React.FC<{
         intensity={1.65}
         color="#FFF9F0"
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[512, 512]}
         shadow-camera-near={1}
         shadow-camera-far={20}
         shadow-camera-left={-5}
@@ -674,13 +674,15 @@ const CalendarStudioScene: React.FC<{
         ))}
       </group>
 
-      {/* Soft Realistic Studio Floor Shadow */}
+      {/* Soft Realistic Studio Floor Shadow (baked once for 60fps efficiency) */}
       <ContactShadows
         position={[0, -2.15, 0]}
         opacity={0.48}
         scale={11}
         blur={2.4}
         far={5}
+        frames={1}
+        resolution={256}
         color="#080807"
       />
     </>
@@ -695,7 +697,7 @@ const CinematicCalendarCanvas: React.FC<CinematicCalendarCanvasProps> = ({
   return (
     <Canvas
       shadows
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0.12, 6.65], fov: 36, near: 0.1, far: 40 }}
       gl={{
         antialias: true,

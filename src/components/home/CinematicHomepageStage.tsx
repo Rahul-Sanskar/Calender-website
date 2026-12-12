@@ -17,7 +17,9 @@ const SCENES = [
 function detectWebGLCapability(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  if (window.innerWidth < 768) return false;
+  // Reserve full Three.js WebGL scene for desktop screens (>= 1024px);
+  // phones and tablets get instant CSS 3D stage with zero WebGL download & zero overlap.
+  if (window.innerWidth < 1024) return false;
 
   // Respect Data-Saver / constrained connections and low-memory devices
   const nav = navigator as Navigator & {

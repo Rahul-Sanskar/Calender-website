@@ -44,6 +44,13 @@
     outline: 2px solid #C83E2B;
     outline-offset: 2px;
   }
+
+  button,
+  a,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
 }
 
 .tabular-nums {
@@ -115,6 +122,94 @@
 .cv-card {
   content-visibility: auto;
   contain-intrinsic-size: 0 460px;
+}
+
+/* Compact high-density thumbnail calendar grids (cuts SSR HTML payload by >60%) */
+.cal-mini-cells {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  flex: 1 1 0%;
+  min-height: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cal-mini-cells > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 8px;
+  padding-block: 2px;
+  color: #141413;
+}
+.cal-mini-cells.is-ultra > span {
+  font-size: 6px;
+  padding-block: 1px;
+}
+.cal-mini-cells.is-big > span {
+  font-weight: 600;
+}
+.cal-mini-cells.has-lines {
+  border-top: 1px solid var(--grid-c, #d8d2c7);
+  border-left: 1px solid var(--grid-c, #d8d2c7);
+}
+.cal-mini-cells.has-lines > span {
+  border-right: 1px solid var(--grid-c, #d8d2c7);
+  border-bottom: 1px solid var(--grid-c, #d8d2c7);
+}
+.cal-mini-cells > span.we {
+  background-color: #f5f1e9;
+}
+.cal-mini-cells > span.hol {
+  color: var(--acc-c, #c83e2b);
+  font-weight: 600;
+}
+
+.tpl-dot-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  flex: 1 1 0%;
+}
+.tpl-dot-grid > i {
+  display: block;
+  border-radius: 0.5px;
+  background-color: var(--dot-bg, rgba(20, 20, 19, 0.16));
+}
+.tpl-dot-grid > i.hi {
+  background-color: var(--dot-hi, #c83e2b);
+}
+
+.tpl-cal-cells {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  flex: 1 1 0%;
+  min-height: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tpl-cal-cells.has-lines {
+  border-top: 0.5px solid var(--t-grid, #d8d2c7);
+  border-left: 0.5px solid var(--t-grid, #d8d2c7);
+}
+.tpl-cal-cells > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5px;
+  overflow: hidden;
+  line-height: 1;
+  font-weight: 600;
+  font-size: var(--t-fs, 5px);
+  color: var(--t-ink, #141413);
+}
+.tpl-cal-cells.has-lines > span {
+  border-right: 0.5px solid var(--t-grid, #d8d2c7);
+  border-bottom: 0.5px solid var(--t-grid, #d8d2c7);
+}
+.tpl-cal-cells > span.we {
+  background-color: var(--t-we, rgba(20, 20, 19, 0.035));
+}
+.tpl-cal-cells > span.imp {
+  color: var(--t-acc, #c83e2b);
 }
 
 /* Smooth editorial swap & filter transitions for below-hero homepage sections */

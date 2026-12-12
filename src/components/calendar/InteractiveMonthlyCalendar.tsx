@@ -504,15 +504,15 @@ export const InteractiveMonthlyCalendar: React.FC<InteractiveMonthlyCalendarProp
       {/* Printable Archival Calendar Sheet */}
       <div
         dir={isRtlLocale(calendarLocale) ? 'rtl' : 'ltr'}
-        className="print-full paper-grain bg-white rounded-2xl border border-[#DED8CE] paper-sheet-shadow p-4 sm:p-8"
+        className="print-full paper-grain bg-white rounded-2xl border border-[#DED8CE] paper-sheet-shadow p-3.5 sm:p-8"
       >
         {/* Sheet Header */}
-        <div className="flex items-end justify-between pb-4 mb-4 border-b-2 border-[#141413]">
+        <div className="flex flex-wrap items-end justify-between gap-2 pb-4 mb-3 sm:mb-4 border-b-2 border-[#141413]">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C83E2B] mb-1">
               {isEs ? 'Planificador Mensual Imprimible' : 'Printable Monthly Planner'}
             </p>
-            <h1 className="font-serif text-[36px] sm:text-[48px] leading-none tracking-[-0.02em] text-[#141413]">
+            <h1 className="font-serif text-[32px] sm:text-[48px] leading-none tracking-[-0.02em] text-[#141413]">
               {matrix.monthName}{' '}
               <span className="text-[#78716C] tabular-nums">{matrix.year}</span>
             </h1>
@@ -525,6 +525,13 @@ export const InteractiveMonthlyCalendar: React.FC<InteractiveMonthlyCalendarProp
           </div>
         </div>
 
+        <p className="no-print sm:hidden font-mono text-[10px] uppercase tracking-wider text-[#8C867C] mb-2">
+          Swipe horizontally &amp; tap any day to type notes ↔
+        </p>
+
+        {/* Responsive Scroll Container on Small Phones (full-width on tablet/desktop & print) */}
+        <div className="overflow-x-auto -mx-1 px-1 sm:mx-0 sm:px-0">
+          <div className="min-w-[560px] sm:min-w-0">
         {/* Weekday Headers */}
         <div
           className={`grid mb-1.5 ${
@@ -628,6 +635,8 @@ export const InteractiveMonthlyCalendar: React.FC<InteractiveMonthlyCalendarProp
               })}
             </React.Fragment>
           ))}
+        </div>
+          </div>
         </div>
 
         {/* Subtle Sheet Footer */}
